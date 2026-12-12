@@ -1,0 +1,184 @@
+/*
+ * geg-labs · Design A · Laboratório — tokens para web.
+ * Guia: https://github.com/geg-labs/geg-design
+ * Figma: https://www.figma.com/design/ZVnuHxZBYCavzsDaWTqVX5
+ *
+ * Tema: segue o sistema; force com <html data-theme="light"> ou <html data-theme="dark">.
+ * Fontes: carregue Plus Jakarta Sans (500, 600, 700, 800) e JetBrains Mono (500), ex.:
+ * https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Cores · claro */
+  --geg-fundo: #F2F6EF;
+  --geg-superficie: #FFFFFF;
+  --geg-superficie-2: #F4F7F2;
+  --geg-texto: #0F1A12;
+  --geg-texto-2: #5F6E63;
+  --geg-primaria: #168A14;
+  --geg-sobre-primaria: #FFFFFF;
+  --geg-primaria-suave: #E3F3DC;
+  --geg-sobre-primaria-suave: #146C12;
+  --geg-erro: #C62A1E;
+  --geg-erro-suave: #FDECEA;
+  --geg-esqueleto: #E4EBE1;
+  --geg-trilho: #E2E9DF;
+  --geg-contorno: #E1E7DE;
+  --geg-neutro-tonal: #EBF0E8;
+  --geg-interruptor-off: #C9D2C6;
+  --geg-cabecalho-inicio: #7CC51E;
+  --geg-cabecalho-fim: #00930F;
+
+  --geg-gradiente: linear-gradient(135deg, var(--geg-cabecalho-inicio), var(--geg-cabecalho-fim));
+  --geg-sombra-cartao: 0 4px 8px rgb(13 51 13 / 0.08);
+  --geg-borda-cartao: none;
+  --geg-sombra-menu: 0 10px 28px rgb(0 0 0 / 0.22);
+
+  /* Tipografia */
+  --geg-fonte: "Plus Jakarta Sans", system-ui, sans-serif;
+  --geg-fonte-mono: "JetBrains Mono", ui-monospace, monospace;
+  --geg-titulo-app: 800 24px/30px var(--geg-fonte);
+  --geg-titulo-secao: 700 18px/24px var(--geg-fonte);
+  --geg-cartao-nome: 700 16px/22px var(--geg-fonte);
+  --geg-cartao-meta: 500 13px/18px var(--geg-fonte);
+  --geg-botao: 700 14px/18px var(--geg-fonte);
+  --geg-corpo: 500 14px/20px var(--geg-fonte);
+  --geg-rotulo: 600 12px/16px var(--geg-fonte);
+  --geg-dev: 500 12px/18px var(--geg-fonte-mono);
+
+  /* Espaços */
+  --geg-espaco-4: 4px;
+  --geg-espaco-6: 6px;
+  --geg-espaco-8: 8px;
+  --geg-espaco-10: 10px;
+  --geg-espaco-12: 12px;
+  --geg-espaco-14: 14px;
+  --geg-espaco-16: 16px;
+  --geg-espaco-20: 20px;
+  --geg-espaco-24: 24px;
+
+  /* Raios */
+  --geg-raio-caixa: 14px;
+  --geg-raio-menu: 16px;
+  --geg-raio-cartao: 20px;
+  --geg-raio-dialogo: 28px;
+  --geg-raio-pilula: 999px;
+
+  /* Movimento */
+  --geg-rapido: 150ms;
+  --geg-medio: 250ms;
+  --geg-lento: 360ms;
+  --geg-curva: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --geg-fundo: #0B110D;
+    --geg-superficie: #151E18;
+    --geg-superficie-2: #1B251E;
+    --geg-texto: #E7EFE8;
+    --geg-texto-2: #93A396;
+    --geg-primaria: #5BCB2E;
+    --geg-sobre-primaria: #06210A;
+    --geg-primaria-suave: #1C3A1D;
+    --geg-sobre-primaria-suave: #8EE06A;
+    --geg-erro: #FF7A6E;
+    --geg-erro-suave: #3A1C1A;
+    --geg-esqueleto: #212B24;
+    --geg-trilho: #26332A;
+    --geg-contorno: #26302A;
+    --geg-neutro-tonal: #243028;
+    --geg-interruptor-off: #3A463D;
+    --geg-cabecalho-inicio: #3F7F12;
+    --geg-cabecalho-fim: #05570E;
+    --geg-sombra-cartao: none;
+    --geg-borda-cartao: 1px solid rgb(255 255 255 / 0.06);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --geg-fundo: #0B110D;
+  --geg-superficie: #151E18;
+  --geg-superficie-2: #1B251E;
+  --geg-texto: #E7EFE8;
+  --geg-texto-2: #93A396;
+  --geg-primaria: #5BCB2E;
+  --geg-sobre-primaria: #06210A;
+  --geg-primaria-suave: #1C3A1D;
+  --geg-sobre-primaria-suave: #8EE06A;
+  --geg-erro: #FF7A6E;
+  --geg-erro-suave: #3A1C1A;
+  --geg-esqueleto: #212B24;
+  --geg-trilho: #26332A;
+  --geg-contorno: #26302A;
+  --geg-neutro-tonal: #243028;
+  --geg-interruptor-off: #3A463D;
+  --geg-cabecalho-inicio: #3F7F12;
+  --geg-cabecalho-fim: #05570E;
+  --geg-sombra-cartao: none;
+  --geg-borda-cartao: 1px solid rgb(255 255 255 / 0.06);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --geg-rapido: 0ms; --geg-medio: 0ms; --geg-lento: 0ms; }
+}
+
+/* Base e componentes mínimos (opcionais) */
+body {
+  margin: 0;
+  background: var(--geg-fundo);
+  color: var(--geg-texto);
+  font: var(--geg-corpo);
+}
+
+.geg-cartao {
+  background: var(--geg-superficie);
+  border-radius: var(--geg-raio-cartao);
+  box-shadow: var(--geg-sombra-cartao);
+  border: var(--geg-borda-cartao);
+  padding: var(--geg-espaco-14);
+}
+
+.geg-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--geg-espaco-6);
+  min-height: 36px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--geg-raio-pilula);
+  background: var(--geg-primaria);
+  color: var(--geg-sobre-primaria);
+  font: var(--geg-botao);
+  cursor: pointer;
+  transition: filter var(--geg-rapido) ease-out, opacity var(--geg-rapido) ease-out;
+}
+.geg-botao:hover { filter: brightness(1.06); }
+.geg-botao:focus-visible { outline: 2px solid var(--geg-primaria); outline-offset: 2px; }
+.geg-botao--tonal { background: var(--geg-primaria-suave); color: var(--geg-sobre-primaria-suave); }
+.geg-botao--neutro { background: var(--geg-neutro-tonal); color: var(--geg-texto); }
+.geg-botao--erro { background: var(--geg-erro-suave); color: var(--geg-erro); }
+
+.geg-campo {
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 var(--geg-espaco-16);
+  border: 0;
+  border-radius: var(--geg-raio-caixa);
+  background: var(--geg-superficie-2);
+  color: var(--geg-texto);
+  font: var(--geg-corpo);
+}
+.geg-campo::placeholder { color: var(--geg-texto-2); }
+.geg-campo:focus-visible { outline: 2px solid var(--geg-primaria); }
+
+.geg-cabecalho {
+  background: var(--geg-gradiente);
+  color: #FFFFFF;
+}
