@@ -91,7 +91,7 @@ export function cenaBarras(L: VizResolvida, d: DadosBarras, o: OpcoesCena = {}):
     it.push(txt(L, x + w / 2, H - 6, c ? d.rotulos[i].slice(0, 1) : d.rotulos[i], { ancora: 'middle', peso: dest ? 800 : 500, cor: dest ? L.texto : L.texto2 }));
     alvos.push({ x: ml + i * bw, y: 0, w: bw, h: H, rotulo: d.rotulos[i], valor: `${fn(v)}${u ? ' ' + u : ''}`, mx: x + w / 2, my: y });
   });
-  if (d.media !== false && !c) it.push({ t: 'linha', x1: ml, x2: W - mr, y1: ys(media), y2: ys(media), cor: L.texto2, largura: 1, tracejado: '3 3' }, txt(L, W - mr, ys(media) - 4, `média ${fn(media)}`, { ancora: 'end', numero: true }));
+  if (d.media !== false && !c) it.push({ t: 'linha', x1: ml, x2: W - mr, y1: ys(media), y2: ys(media), cor: L.texto2, largura: 1, tracejado: '3 3' }, txt(L, ml + 2, ys(media) - 4, `média ${fn(media)}`, { numero: true }));
   return { largura: W, altura: H, itens: it, alvos, legenda: [], descricao: `${d.titulo ?? 'Valores'}: ${d.rotulos[hi]} ${fn(V[hi])}${u ? ' ' + u : ''}, média ${fn(media)}.`, tabela: { colunas: ['', d.unidade ?? 'valor'], linhas: d.rotulos.map((r, i) => [r, fn(V[i])]) } };
 }
 

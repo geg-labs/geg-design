@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Easing, useColorScheme, View, type TextStyle, type ViewProps } from 'react-native';
-import { criarTemas, type Perfil, type Tema, type Temas, type TemaPadrao, type FonteTexto, type FonteNumeros } from '@geg-labs/core';
+import { criarTemas, validarPerfil, type Perfil, type Tema, type Temas, type TemaPadrao, type FonteTexto, type FonteNumeros } from '@geg-labs/core';
 
 export interface ValorGeg { temas: Temas; tema: Tema; modo: 'claro' | 'escuro'; reduzido: boolean }
 const Contexto = createContext<ValorGeg | null>(null);
@@ -18,6 +18,7 @@ export function GegProvider({ perfil, tema, reduzido, children, style, ...r }: G
     return () => { vivo = false; s?.remove?.(); };
   }, []);
   const red = reduzido ?? sisRed;
+  useAvisarPerfil(perfil);
   const temas = useMemo(() => criarTemas(perfil, { reduzido: red }), [perfil, red]);
   const escolha = tema ?? temas.perfil.tema.padrao;
   const modo: 'claro' | 'escuro' = escolha === 'sistema' ? (esquema === 'dark' ? 'escuro' : 'claro') : escolha;
@@ -68,4 +69,14 @@ const bez = (b?: [number, number, number, number]) => (b ? Easing.bezier(...b) :
 export function curvas(tema: Tema) {
   const m = tema.movimento;
   return { entrada: bez(m.curva.entrada.bezier), enfase: bez(m.curva.enfase.bezier), saida: Easing.bezier(0.3, 0, 1, 1), padrao: Easing.bezier(0.2, 0, 0, 1), mola: m.curva.enfase.mola };
+}
+
+/** Em desenvolvimento, avisa no console sobre campos inválidos ou desconhecidos do perfil. */
+function useAvisarPerfil(perfil?: Perfil) {
+  useEffect(() => {
+    const g = globalThis as { process?: { env?: { NODE_ENV?: string } } };
+    if (!perfil || g.process?.env?.NODE_ENV === 'production') return;
+    const r = validarPerfil(perfil), m = [...r.erros, ...r.avisos.filter((a) => a.mensagem.includes('desconhecido'))];
+    if (m.length) console.warn(`[geg] perfil com problemas:\n${m.map((x) => `- ${x.caminho}: ${x.mensagem}`).join('\n')}`);
+  }, [perfil]);
 }

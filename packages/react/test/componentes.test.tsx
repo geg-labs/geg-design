@@ -54,7 +54,7 @@ describe('@geg-labs/react', () => {
 
   it.each(Object.keys(PRESETS))('galeria sem violações de a11y — preset %s, claro e escuro', async (p) => {
     for (const tema of ['claro', 'escuro'] as const) {
-      const { container, unmount } = render(<R.GegProvider perfil={PRESETS[p]} tema={tema}><Galeria /></R.GegProvider>);
+      const { container, unmount } = render(<R.GegProvider perfil={PRESETS[p].perfil} tema={tema}><Galeria /></R.GegProvider>);
       const raiz = container.querySelector('.geg-app') as HTMLElement;
       expect(raiz.dataset.tema).toBe(tema);
       expect(raiz.style.getPropertyValue('--geg-primaria')).toMatch(/^#/);
@@ -186,5 +186,14 @@ describe('gráficos web', () => {
     expect(document.querySelector('.geg-grafico-dica')!.textContent).toBe('a1 min');
     fireEvent.keyDown(a, { key: 'ArrowRight' });
     expect(document.activeElement).toBe(screen.getByRole('img', { name: 'b: 2 min' }));
+  });
+});
+
+describe('provedor avisa perfil errado', () => {
+  it('campo desconhecido gera console.warn em desenvolvimento', () => {
+    const w = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<R.GegProvider perfil={PRESETS.sobrio as never}><span /></R.GegProvider>);
+    expect(w.mock.calls[0][0]).toMatch(/perfil: campo desconhecido/);
+    w.mockRestore();
   });
 });

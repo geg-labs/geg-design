@@ -37,7 +37,7 @@ describe('@geg-labs/native', () => {
 
   it.each(Object.keys(PRESETS))('galeria renderiza — preset %s, claro e escuro', async (p) => {
     for (const tema of ['claro', 'escuro'] as const) {
-      const r = await render(<N.GegProvider perfil={PRESETS[p]} tema={tema}><Galeria /></N.GegProvider>);
+      const r = await render(<N.GegProvider perfil={PRESETS[p].perfil} tema={tema}><Galeria /></N.GegProvider>);
       expect(screen.getByRole('header', { name: 'Título' })).toBeTruthy();
       await r.unmount();
     }
