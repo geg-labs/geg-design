@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Easing, useColorScheme, View, type TextStyle, type ViewProps } from 'react-native';
-import { criarTemas, validarPerfil, type Perfil, type Tema, type Temas, type TemaPadrao, type FonteTexto, type FonteNumeros } from '@geg-labs/core';
+import { AccessibilityInfo, Easing, Platform, useColorScheme, View, type TextStyle, type ViewProps } from 'react-native';
+import { criarTemas, validarPerfil, resolverViz, PESOS_VIZ, type Perfil, type Tema, type Temas, type TemaPadrao, type ChaveFonte } from '@geg-labs/core';
 
 export interface ValorGeg { temas: Temas; tema: Tema; modo: 'claro' | 'escuro'; reduzido: boolean }
 const Contexto = createContext<ValorGeg | null>(null);
@@ -40,7 +40,7 @@ export const useTema = () => useGeg().tema;
 
 /* ---------- fontes ---------- */
 const NOMES_PESO: Record<number, string> = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
-const PREFIXO: Record<Exclude<FonteTexto, 'sistema'> | Exclude<FonteNumeros, 'igual'>, { p: string; min: number; max: number }> = {
+const PREFIXO: Record<ChaveFonte, { p: string; min: number; max: number }> = {
   jakarta: { p: 'PlusJakartaSans', min: 200, max: 800 }, inter: { p: 'Inter', min: 100, max: 900 }, nunito: { p: 'Nunito', min: 200, max: 900 },
   mono: { p: 'JetBrainsMono', min: 100, max: 800 }, serifa: { p: 'SourceSerif4', min: 200, max: 900 }, archivo: { p: 'Archivo', min: 100, max: 900 },
 };
@@ -51,15 +51,21 @@ const PREFIXO: Record<Exclude<FonteTexto, 'sistema'> | Exclude<FonteNumeros, 'ig
 export function fonte(tema: Tema, peso: number, numeros = false): TextStyle {
   const chave = numeros && tema.perfil.tipografia.numeros !== 'igual' ? tema.perfil.tipografia.numeros : tema.perfil.tipografia.texto;
   if (chave === 'sistema') return { fontWeight: String(peso) as TextStyle['fontWeight'] };
+  return { fontFamily: familiaDaChave(chave, peso) };
+}
+/** Família de @expo-google-fonts para uma chave de fonte e um peso (ex.: 'nunito', 700 → Nunito_700Bold). */
+export function familiaDaChave(chave: ChaveFonte, peso: number): string {
   const f = PREFIXO[chave];
   const w = Math.max(f.min, Math.min(f.max, Math.round(peso / 100) * 100));
-  return { fontFamily: `${f.p}_${w}${NOMES_PESO[w]}` };
+  return `${f.p}_${w}${NOMES_PESO[w]}`;
 }
 /** Nomes de família que o app precisa carregar com useFonts (para conferir no app). */
 export function familiasNecessarias(tema: Tema): string[] {
   const ps = [...new Set(Object.values(tema.tipografia.pesos))];
   const s = new Set(ps.map((p) => fonte(tema, p).fontFamily).filter(Boolean) as string[]);
   if (tema.perfil.tipografia.numeros !== 'igual') for (const p of [400, 600, 700, 800]) { const f = fonte(tema, p, true).fontFamily; if (f) s.add(f); }
+  const L = resolverViz(tema);
+  for (const ch of new Set([L.chaveNumeros, L.chaveRotulos])) for (const p of PESOS_VIZ) s.add(familiaDaChave(ch, p));
   return [...s];
 }
 
@@ -80,3 +86,6 @@ function useAvisarPerfil(perfil?: Perfil) {
     if (m.length) console.warn(`[geg] perfil com problemas:\n${m.map((x) => `- ${x.caminho}: ${x.mensagem}`).join('\n')}`);
   }, [perfil]);
 }
+
+/** `useNativeDriver` só onde existe (iOS/Android). Na web (react-native-web), cai para JS sem aviso. */
+export const NATIVO = Platform.OS !== 'web';

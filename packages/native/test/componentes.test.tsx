@@ -31,6 +31,12 @@ function Galeria() {
 }
 
 describe('@geg-labs/native', () => {
+  it('familiasNecessarias cobre texto e gráficos (Orgânico usa Nunito)', () => {
+    const t = N.criarTemas().claro;
+    const f = N.familiasNecessarias(t);
+    expect(f).toEqual(expect.arrayContaining(['PlusJakartaSans_700Bold', 'PlusJakartaSans_800ExtraBold', 'Nunito_800ExtraBold', 'Nunito_500Medium']));
+    expect(N.familiaDaChave('mono', 900)).toBe('JetBrainsMono_800ExtraBold');
+  });
   it('exporta todo componente que o catálogo diz existir no native', async () => {
     for (const c of CATALOGO.filter((x) => x.plataformas.includes('native'))) expect([c.nome, typeof (N as Record<string, unknown>)[c.nome]]).toEqual([c.nome, 'function']);
   });

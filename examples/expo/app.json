@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Compasso",
+    "slug": "geg-exemplo-expo",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "web": { "bundler": "metro", "output": "single" }
+  }
+}

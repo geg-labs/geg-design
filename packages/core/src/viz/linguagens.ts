@@ -1,7 +1,8 @@
 /** Linguagens de visualização. Orgânico é a estável (escolhida); as outras seguem experimentais. */
 import { misturar, paraOklch, type Hex } from '../cor/oklch';
 import type { Tema } from '../tema/criar';
-import type { LinguagemViz, Curva } from '../perfil/tipos';
+import type { LinguagemViz, Curva, Perfil } from '../perfil/tipos';
+import { completarPerfil } from '../perfil/padrao';
 import { paletaCategorica, paletaDivergente, paletaSequencial } from './paletas';
 import { caminhoDegrau, caminhoMonotono, caminhoReto, type Ponto } from './escalas';
 
@@ -42,10 +43,17 @@ export interface VizResolvida {
   principal: Hex; destaque: Hex; contexto: Hex; suave: Hex;
   superficie: Hex; texto: Hex; texto2: Hex; trilho: Hex; contorno: Hex; contornoForte: Hex; sucesso: Hex; aviso: Hex; erro: Hex;
   fonteNumeros: string; fonteRotulos: string;
+  /** Chaves das fontes acima (as mesmas de @geg-labs/fonts e de fontesNecessarias). */
+  chaveNumeros: ChaveFonte; chaveRotulos: ChaveFonte;
   caminho: (p: Ponto[]) => string;
   /** Cor de texto legível sobre um tom da paleta sequencial. */
   tintaSobre: (fundo: Hex) => Hex;
 }
+/** Chaves de fonte: nomes dos CSS de @geg-labs/fonts e das famílias de @expo-google-fonts. */
+export type ChaveFonte = 'jakarta' | 'inter' | 'nunito' | 'mono' | 'serifa' | 'archivo';
+const CHAVE: Record<DefLinguagem['numeros'], ChaveFonte> = { serifa: 'serifa', arredondado: 'nunito', mono: 'mono', archivo: 'archivo' };
+/** Pesos que os textos dos gráficos usam. */
+export const PESOS_VIZ = [400, 500, 600, 700, 800] as const;
 const PILHAS: Record<DefLinguagem['numeros'], string> = { serifa: "'Source Serif 4', Georgia, serif", arredondado: "'Nunito', system-ui, sans-serif", mono: "'JetBrains Mono', ui-monospace, monospace", archivo: "'Archivo', system-ui, sans-serif" };
 
 /** Resolve a linguagem do perfil (com as paletas e a curva escolhidas) para um tema. */
@@ -62,7 +70,22 @@ export function resolverViz(tema: Tema, linguagem?: LinguagemViz): VizResolvida 
     suave: d.suavizarBarras ? misturar(principal, c.superficie, d.suavizarBarras) : principal,
     superficie: c.superficie, texto: c.texto, texto2: c['texto-2'], trilho: c.trilho, contorno: c.contorno, contornoForte: c['contorno-forte'], sucesso: c.sucesso, aviso: c.aviso, erro: c.erro,
     fonteNumeros: PILHAS[d.numeros], fonteRotulos: id === 'organico' ? PILHAS.arredondado : id === 'bloco' ? PILHAS.archivo : "'Inter', system-ui, sans-serif",
+    chaveNumeros: CHAVE[d.numeros], chaveRotulos: id === 'organico' ? 'nunito' : id === 'bloco' ? 'archivo' : 'inter',
     caminho: CURVAS_VIZ[curva].caminho,
     tintaSobre: (f) => (paraOklch(f)[0] > 0.62 ? '#1A1A1A' : '#FFFFFF'),
   };
+}
+
+/**
+ * Fontes que um perfil usa: texto, números e os gráficos da linguagem escolhida.
+ * Web: importe `@geg-labs/fonts/<chave>.css` para cada uma. Native: carregue as famílias de
+ * @expo-google-fonts correspondentes (veja `familiasNecessarias` em @geg-labs/native).
+ */
+export function fontesNecessarias(perfil?: Perfil): ChaveFonte[] {
+  const p = completarPerfil(perfil), s = new Set<ChaveFonte>();
+  if (p.tipografia.texto !== 'sistema') s.add(p.tipografia.texto);
+  if (p.tipografia.numeros !== 'igual') s.add(p.tipografia.numeros);
+  const id = p.visualizacao.linguagem, d = LINGUAGENS_VIZ[id] ?? LINGUAGENS_VIZ.organico;
+  s.add(CHAVE[d.numeros]); s.add(id === 'organico' ? 'nunito' : id === 'bloco' ? 'archivo' : 'inter');
+  return [...s];
 }

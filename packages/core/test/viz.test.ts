@@ -62,3 +62,18 @@ describe('visualização', () => {
     expect(c.descricao).toMatch(/dez de 2026/);
   });
 });
+
+describe('fontes e números', () => {
+  it('formata pt-BR sem depender de Intl', async () => {
+    const { formatarNumero } = await import('../src');
+    expect(formatarNumero(1500)).toBe('1.500');
+    expect(formatarNumero(1234567.891, 2)).toBe('1.234.567,89');
+    expect(formatarNumero(-0.4)).toBe('0');
+    expect(formatarNumero(-1200)).toBe('-1.200');
+  });
+  it('fontesNecessarias inclui as dos gráficos', async () => {
+    const { fontesNecessarias } = await import('../src');
+    expect(fontesNecessarias()).toEqual(['jakarta', 'nunito']);
+    expect(fontesNecessarias({ tipografia: { texto: 'sistema', numeros: 'mono' }, visualizacao: { linguagem: 'tecnico' } })).toEqual(['mono', 'inter']);
+  });
+});

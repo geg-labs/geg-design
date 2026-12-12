@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactElement, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Modal, Pressable, View, useWindowDimensions } from 'react-native';
 import type { NomeIcone } from '@geg-labs/core';
-import { useGeg, curvas } from '../provedor';
+import { useGeg, curvas, NATIVO } from '../provedor';
 import { Botao, BotaoIcone, Icone, Texto, type Estilo } from './base';
 
 export interface Acao { rotulo: string; aoPressionar: () => void }
@@ -43,7 +43,7 @@ export function NotificacoesProvider({ children }: { children?: ReactNode }) {
 function ItemNotif({ n, fechar, fundo, tinta }: { n: Notificacao; fechar: () => void; fundo: string; tinta: string }) {
   const { tema } = useGeg();
   const a = useRef(new Animated.Value(0)).current;
-  useEffect(() => { Animated.timing(a, { toValue: 1, duration: tema.movimento.duracao.media, easing: curvas(tema).entrada, useNativeDriver: true }).start(); const t = setTimeout(fechar, n.duracao ?? 4000); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { Animated.timing(a, { toValue: 1, duration: tema.movimento.duracao.media, easing: curvas(tema).entrada, useNativeDriver: NATIVO }).start(); const t = setTimeout(fechar, n.duracao ?? 4000); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <Animated.View accessibilityLiveRegion="polite" style={{ opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [tema.movimento.deslocamento, 0] }) }], flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, backgroundColor: fundo, borderRadius: tema.raio.cartao, paddingLeft: 14, paddingRight: 6 }}>
       <Texto cor={tinta} style={{ flex: 1 }}>{n.texto}</Texto>

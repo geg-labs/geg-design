@@ -2,7 +2,7 @@ import { useRef, type ComponentProps, type ReactNode } from 'react';
 import { Animated, Pressable, Text, View, ActivityIndicator, type StyleProp, type ViewStyle, type TextStyle, type PressableProps } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import { ICONES, FAIXAS_ICONE, tracoIcone, tracosCobrinha, type NomeIcone, type Glifo, type PosicaoCobrinha, type Tema } from '@geg-labs/core';
-import { useGeg, fonte, curvas } from '../provedor';
+import { useGeg, fonte, curvas, NATIVO } from '../provedor';
 
 export type Estilo = StyleProp<ViewStyle>;
 /** Texto com a fonte e o peso do perfil. */
@@ -32,7 +32,8 @@ export function IconeApp({ glifo, forma, tamanho = 34 }: { glifo?: Glifo; forma?
           {FAIXAS_ICONE.map((t, i) => <Path key={i} d={t.d} stroke="#fff" strokeOpacity={t.opacidade} strokeWidth={t.largura} fill="none" strokeLinecap="round" />)}
         </Svg>
       )}
-      <Icone nome={g as NomeIcone} tamanho={Math.round(tamanho * 0.55)} cor={f === 'plano' ? c['sobre-primaria'] : '#fff'} />
+      {/* zIndex: no react-native-web a Svg absoluta pintaria por cima do glifo. */}
+      <View style={{ zIndex: 1 }}><Icone nome={g as NomeIcone} tamanho={Math.round(tamanho * 0.55)} cor={f === 'plano' ? c['sobre-primaria'] : '#fff'} /></View>
     </View>
   );
 }
@@ -56,7 +57,7 @@ export function Cobrinha({ posicao, cor, style }: { posicao?: PosicaoCobrinha; c
 export function Tocavel({ style, children, ...r }: Omit<PressableProps, 'style' | 'children'> & { style?: StyleProp<ViewStyle> | ((s: { pressed: boolean }) => StyleProp<ViewStyle>); children?: ReactNode }) {
   const { tema } = useGeg();
   const esc = useRef(new Animated.Value(1)).current;
-  const ir = (v: number) => Animated.timing(esc, { toValue: v, duration: tema.movimento.duracao.micro, easing: curvas(tema).padrao, useNativeDriver: true }).start();
+  const ir = (v: number) => Animated.timing(esc, { toValue: v, duration: tema.movimento.duracao.micro, easing: curvas(tema).padrao, useNativeDriver: NATIVO }).start();
   return (
     <Pressable {...r} onPressIn={(e) => { if (tema.movimento.escala < 1) ir(tema.movimento.escala); r.onPressIn?.(e); }} onPressOut={(e) => { ir(1); r.onPressOut?.(e); }}>
       {(s) => <Animated.View style={[typeof style === 'function' ? style(s) : style, { transform: [{ scale: esc }] }]}>{children as ReactNode}</Animated.View>}

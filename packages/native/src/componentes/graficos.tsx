@@ -5,11 +5,9 @@ import {
   cenaBarras, cenaCalendarioLongo, cenaCalendarioMes, cenaLinha, cenaMeta, cenaMiniLinha, cenaRanking, cenaRosca, resolverViz,
   type Cena, type DadosBarras, type DadosCalendarioLongo, type DadosCalendarioMes, type DadosLinha, type DadosMeta, type DadosRanking, type DadosRosca, type LinguagemViz, type Primitiva, type VizResolvida,
 } from '@geg-labs/core';
-import { useGeg } from '../provedor';
+import { useGeg, familiaDaChave } from '../provedor';
 import { Texto, type Estilo } from './base';
 
-/** Nome de família nativo para os números/rótulos da linguagem (só a primeira da pilha). */
-const familia = (pilha: string) => pilha.split(',')[0].replace(/'/g, '').trim();
 
 function Prim({ p, L }: { p: Primitiva; L: VizResolvida }) {
   switch (p.t) {
@@ -17,7 +15,7 @@ function Prim({ p, L }: { p: Primitiva; L: VizResolvida }) {
     case 'retangulo': return <Rect x={p.x} y={p.y} width={Math.max(0, p.w)} height={Math.max(0, p.h)} rx={p.raio} fill={p.preenchimento} stroke={p.contorno} strokeWidth={p.larguraContorno} strokeDasharray={p.tracejado} opacity={p.opacidade} />;
     case 'circulo': return <Circle cx={p.cx} cy={p.cy} r={p.r} fill={p.preenchimento} stroke={p.contorno} strokeWidth={p.larguraContorno} />;
     case 'linha': return <Line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} stroke={p.cor} strokeWidth={p.largura} strokeDasharray={p.tracejado} strokeLinecap={p.ponta} />;
-    case 'texto': return <SvgText x={p.x} y={p.y} fill={p.cor} fontSize={p.tamanho} fontWeight={String(p.peso) as '500'} textAnchor={p.ancora} fontFamily={familia(p.numero ? L.fonteNumeros : L.fonteRotulos)}>{p.texto}</SvgText>;
+    case 'texto': return <SvgText x={p.x} y={p.y} fill={p.cor} fontSize={p.tamanho} textAnchor={p.ancora} fontFamily={familiaDaChave(p.numero ? L.chaveNumeros : L.chaveRotulos, p.peso ?? 400)}>{p.texto}</SvgText>;
   }
 }
 

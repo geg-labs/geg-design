@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Animated, Easing, Image, Pressable, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { amplitudeAssenta, caminhoAnelOndulado, caminhoOnda, ONDA, type PosicaoCobrinha } from '@geg-labs/core';
-import { useGeg } from '../provedor';
+import { useGeg, NATIVO } from '../provedor';
 import { Botao, Cobrinha, Icone, Texto, type Estilo } from './base';
 import type { Acao } from './feedback';
 
@@ -137,7 +137,7 @@ const pct = (v: number) => Math.round(Math.max(0, Math.min(1, v)) * 100);
 const a11yBarra = (valor: number | undefined, rotulo: string) => ({ accessible: true, accessibilityRole: 'progressbar' as const, accessibilityLabel: rotulo, accessibilityValue: valor == null ? { text: 'carregando' } : { min: 0, max: 100, now: pct(valor) } });
 function useLaco(ativo: boolean, duracao: number) {
   const a = useRef(new Animated.Value(0)).current;
-  useEffect(() => { if (!ativo) { a.setValue(0); return; } const l = Animated.loop(Animated.timing(a, { toValue: 1, duration: duracao, easing: Easing.linear, useNativeDriver: true })); l.start(); return () => l.stop(); }, [ativo, duracao, a]);
+  useEffect(() => { if (!ativo) { a.setValue(0); return; } const l = Animated.loop(Animated.timing(a, { toValue: 1, duration: duracao, easing: Easing.linear, useNativeDriver: NATIVO })); l.start(); return () => l.stop(); }, [ativo, duracao, a]);
   return a;
 }
 export function Progresso({ valor, rotulo = 'Progresso' }: { valor?: number; rotulo?: string }) {
@@ -214,6 +214,6 @@ export function Passos({ passos, atual }: { passos: string[]; atual: number }) {
 export function Esqueleto({ largura = '100%', altura = 14, raio = 6 }: { largura?: number | `${number}%`; altura?: number; raio?: number }) {
   const { tema } = useGeg();
   const a = useRef(new Animated.Value(1)).current;
-  useEffect(() => { if (tema.movimento.reduzido) return; const l = Animated.loop(Animated.sequence([Animated.timing(a, { toValue: 0.55, duration: 800, useNativeDriver: true }), Animated.timing(a, { toValue: 1, duration: 800, useNativeDriver: true })])); l.start(); return () => l.stop(); }, [a, tema.movimento.reduzido]);
+  useEffect(() => { if (tema.movimento.reduzido) return; const l = Animated.loop(Animated.sequence([Animated.timing(a, { toValue: 0.55, duration: 800, useNativeDriver: NATIVO }), Animated.timing(a, { toValue: 1, duration: 800, useNativeDriver: NATIVO })])); l.start(); return () => l.stop(); }, [a, tema.movimento.reduzido]);
   return <Animated.View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ width: largura, height: altura, borderRadius: raio, backgroundColor: tema.cores.esqueleto, opacity: a }} />;
 }

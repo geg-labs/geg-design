@@ -1,0 +1,13 @@
+{
+  "$schema": "../../packages/core/schema/perfil-2.json",
+  "versao": 2,
+  "nome": "Compasso",
+  "marca": { "primaria": "#2563EB" },
+  "tipografia": { "texto": "jakarta", "numeros": "igual" },
+  "cabecalho": { "estilo": "expressivo" },
+  "cobrinha": { "posicao": "atravessa", "intensidade": "media" },
+  "forma": { "raio": "equilibrado", "densidade": "padrao", "agrupamento": "cartao" },
+  "movimento": { "perfil": "equilibrado" },
+  "visualizacao": { "linguagem": "organico" },
+  "icone": { "glifo": "music", "forma": "casa" }
+}

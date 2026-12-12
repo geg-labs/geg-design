@@ -10,7 +10,17 @@ export function maximoBonito(max: number, n = 4): { passo: number; max: number }
   return { passo, max: Math.ceil(max / passo) * passo };
 }
 /** Número em pt-BR (ou outro idioma). */
-export const formatarNumero = (v: number, casas = 0, idioma = 'pt-BR') => Number(v).toLocaleString(idioma, { minimumFractionDigits: casas, maximumFractionDigits: casas });
+/**
+ * Número formatado. Em pt-BR não depende de Intl (o Hermes e alguns navegadores variam):
+ * milhar com ponto, decimal com vírgula. Outros idiomas usam toLocaleString.
+ */
+export function formatarNumero(v: number, casas = 0, idioma = 'pt-BR'): string {
+  if (idioma !== 'pt-BR') return Number(v).toLocaleString(idioma, { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  const n = Number(v); if (!Number.isFinite(n)) return String(n);
+  const [int, dec] = Math.abs(n).toFixed(casas).split('.');
+  const neg = n < 0 && Number(Math.abs(n).toFixed(casas)) !== 0;
+  return (neg ? '-' : '') + int.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (dec ? ',' + dec : '');
+}
 export const formatarSinal = (v: number, idioma = 'pt-BR') => (v > 0 ? '+' : v < 0 ? '−' : '') + formatarNumero(Math.abs(v), 0, idioma);
 
 export const caminhoReto = (P: Ponto[]) => 'M' + P.map((p) => f1(p[0]) + ' ' + f1(p[1])).join('L');
