@@ -24,7 +24,7 @@ Pílula de 40 de altura, padding horizontal 20, texto Botão. **Principal**: `pr
 ## Chip de filtro (sobre o gradiente)
 Pílula de 34, padding 8/14/8/10, texto Botão `"Nome  N"` (dois espaços antes da contagem).
 - Selecionado: fundo branco, texto `#146C12`, ✓ de 16 à esquerda.
-- Não selecionado: fundo branco a 16%, borda 1 branca a 35%, texto branco.
+- Não selecionado: fundo branco a 16%, borda 1 branca a 35% **por dentro** (a altura continua 34), texto branco.
 - Rolam na horizontal; chips com contagem 0 somem (exceto "Todos").
 
 ## Chip de ação
@@ -44,12 +44,12 @@ Caixa de 48, raio 14, fundo `superficie-2`, padding horizontal 16, texto Corpo `
 Web: `outline` de 2 px `primaria` no foco.
 
 ## Menu (`showMenu`)
-Cartão de 232, raio 16, `superficie`, Sombra/Menu, padding vertical 8. **Item de menu**: 46 de altura, padding horizontal
+Cartão de 232, raio 16, `superficie`, Sombra/Menu (no escuro, mais borda branca a 6%), padding vertical 8. **Item de menu**: 46 de altura, padding horizontal
 20, ícone 20 + 14, texto Corpo. Abre ancorado no ⋮, alinhado à direita (14 da borda). Enquanto aberto, o ⋮ ganha um
 círculo branco a 20%. Android: `PopupWindow` próprio (não `PopupMenu`). Web: elemento posicionado, fecha ao tocar fora e com Esc.
 
 ## Diálogo (`showDialog`)
-Cartão `superficie`, raio 28, padding 24/24/16, largura `min(tela − 48, 400)`, fundo escurecido a 40%.
+Cartão `superficie`, raio 28 (no escuro, borda branca a 6%), padding 24/24/16, largura `min(tela − 48, 400)`, fundo escurecido a 40%.
 Conteúdo: título (Título/Seção), mensagem (Corpo, `texto-2`), opcionalmente um Campo ou uma lista (linhas de 56, máx.
 360 de altura com rolagem), e os Botões de diálogo. Android: `android.app.Dialog` sem título (não `AlertDialog`).
 Web: `<dialog>`.

@@ -67,6 +67,6 @@ Android: use `Fonts.medium/bold/extra/mono`, nunca `Typeface.DEFAULT_BOLD`/`MONO
 | Nome | Claro | Escuro |
 |---|---|---|
 | Sombra/Cartão | `0 4 8` `#0D330D` a 8% (Android: `elevation 4dp`, `outlineSpotShadowColor #660D330D`, API 28+) | sem sombra; borda `1` branca a 6% |
-| Sombra/Menu | `0 10 28` `#000000` a 22% (Android: `elevation 14dp`) | igual |
+| Sombra/Menu | `0 10 28` `#000000` a 22% (Android: `elevation 14dp`) | igual, mais borda `1` branca a 6% (a sombra quase não aparece no escuro) |
 
-Diálogos escurecem o fundo a 40%.
+Diálogos escurecem o fundo a 40%. No escuro, menus e diálogos têm a mesma borda branca a 6% dos cartões (web: `var(--geg-borda-cartao)`).
