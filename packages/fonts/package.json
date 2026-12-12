@@ -1,0 +1,19 @@
+{
+  "name": "@geg-labs/fonts",
+  "version": "1.0.0",
+  "description": "Fontes do GEG Labs Design System para web (woff2 variáveis, latin + latin-ext). No native, use @expo-google-fonts (veja docs/guias/expo.md).",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/geg-labs/geg-design", "directory": "packages/fonts" },
+  "exports": { "./*.css": "./dist/*.css", "./package.json": "./package.json" },
+  "sideEffects": ["*.css"],
+  "files": ["dist", "LICENCAS.md"],
+  "scripts": { "build": "node gerar.mjs" },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.1.0",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@fontsource-variable/nunito": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "@fontsource-variable/source-serif-4": "^5.1.0",
+    "@fontsource-variable/archivo": "^5.1.0"
+  }
+}

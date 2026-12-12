@@ -1,0 +1,71 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, Easing, useColorScheme, View, type TextStyle, type ViewProps } from 'react-native';
+import { criarTemas, type Perfil, type Tema, type Temas, type TemaPadrao, type FonteTexto, type FonteNumeros } from '@geg-labs/core';
+
+export interface ValorGeg { temas: Temas; tema: Tema; modo: 'claro' | 'escuro'; reduzido: boolean }
+const Contexto = createContext<ValorGeg | null>(null);
+
+export interface GegProviderProps extends ViewProps { perfil?: Perfil; tema?: TemaPadrao; reduzido?: boolean; children?: ReactNode }
+
+/** Aplica o perfil a tudo dentro. Segue Appearance (tema) e AccessibilityInfo (movimento reduzido). */
+export function GegProvider({ perfil, tema, reduzido, children, style, ...r }: GegProviderProps) {
+  const esquema = useColorScheme();
+  const [sisRed, setSisRed] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    AccessibilityInfo.isReduceMotionEnabled?.().then((v) => vivo && setSisRed(v)).catch(() => {});
+    const s = AccessibilityInfo.addEventListener?.('reduceMotionChanged', setSisRed);
+    return () => { vivo = false; s?.remove?.(); };
+  }, []);
+  const red = reduzido ?? sisRed;
+  const temas = useMemo(() => criarTemas(perfil, { reduzido: red }), [perfil, red]);
+  const escolha = tema ?? temas.perfil.tema.padrao;
+  const modo: 'claro' | 'escuro' = escolha === 'sistema' ? (esquema === 'dark' ? 'escuro' : 'claro') : escolha;
+  const valor = useMemo(() => ({ temas, tema: temas[modo], modo, reduzido: red }), [temas, modo, red]);
+  return (
+    <Contexto.Provider value={valor}>
+      <View style={[{ flex: 1, backgroundColor: valor.tema.cores.fundo }, style]} {...r}>{children}</View>
+    </Contexto.Provider>
+  );
+}
+let reserva: ValorGeg | null = null;
+export function useGeg(): ValorGeg {
+  const v = useContext(Contexto);
+  if (v) return v;
+  if (!reserva) { const t = criarTemas(); reserva = { temas: t, tema: t.claro, modo: 'claro', reduzido: false }; }
+  return reserva;
+}
+export const useTema = () => useGeg().tema;
+
+/* ---------- fontes ---------- */
+const NOMES_PESO: Record<number, string> = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
+const PREFIXO: Record<Exclude<FonteTexto, 'sistema'> | Exclude<FonteNumeros, 'igual'>, { p: string; min: number; max: number }> = {
+  jakarta: { p: 'PlusJakartaSans', min: 200, max: 800 }, inter: { p: 'Inter', min: 100, max: 900 }, nunito: { p: 'Nunito', min: 200, max: 900 },
+  mono: { p: 'JetBrainsMono', min: 100, max: 800 }, serifa: { p: 'SourceSerif4', min: 200, max: 900 }, archivo: { p: 'Archivo', min: 100, max: 900 },
+};
+/**
+ * Estilo de fonte para um peso. Com fontes carregadas via @expo-google-fonts, cada peso é uma família
+ * (ex.: PlusJakartaSans_700Bold), então devolvemos só fontFamily. Com 'sistema', devolvemos fontWeight.
+ */
+export function fonte(tema: Tema, peso: number, numeros = false): TextStyle {
+  const chave = numeros && tema.perfil.tipografia.numeros !== 'igual' ? tema.perfil.tipografia.numeros : tema.perfil.tipografia.texto;
+  if (chave === 'sistema') return { fontWeight: String(peso) as TextStyle['fontWeight'] };
+  const f = PREFIXO[chave];
+  const w = Math.max(f.min, Math.min(f.max, Math.round(peso / 100) * 100));
+  return { fontFamily: `${f.p}_${w}${NOMES_PESO[w]}` };
+}
+/** Nomes de família que o app precisa carregar com useFonts (para conferir no app). */
+export function familiasNecessarias(tema: Tema): string[] {
+  const ps = [...new Set(Object.values(tema.tipografia.pesos))];
+  const s = new Set(ps.map((p) => fonte(tema, p).fontFamily).filter(Boolean) as string[]);
+  if (tema.perfil.tipografia.numeros !== 'igual') for (const p of [400, 600, 700, 800]) { const f = fonte(tema, p, true).fontFamily; if (f) s.add(f); }
+  return [...s];
+}
+
+/* ---------- movimento ---------- */
+const bez = (b?: [number, number, number, number]) => (b ? Easing.bezier(...b) : Easing.bezier(0.2, 0, 0, 1));
+/** Easing do Animated a partir do tema (curva de entrada/ênfase). Molas viram Animated.spring com `mola`. */
+export function curvas(tema: Tema) {
+  const m = tema.movimento;
+  return { entrada: bez(m.curva.entrada.bezier), enfase: bez(m.curva.enfase.bezier), saida: Easing.bezier(0.3, 0, 1, 1), padrao: Easing.bezier(0.2, 0, 0, 1), mola: m.curva.enfase.mola };
+}
