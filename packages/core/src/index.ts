@@ -19,5 +19,6 @@ export { variaveisCss, cssDoPerfil } from './saida/css';
 export { androidDoPerfil } from './saida/android';
 export { figmaDoPerfil } from './saida/figma';
 export * from './verificar/contraste';
+export * from './viz';
 export { CATALOGO, COMPONENTES, type MetaComponente, type CategoriaComponente } from './catalogo';
 export const VERSAO = '1.0.0';

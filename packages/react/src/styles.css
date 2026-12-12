@@ -260,3 +260,34 @@ button.geg-item:hover,a.geg-item:hover{background:color-mix(in srgb,var(--geg-te
   .geg-girador,.geg-anel-girando{animation:geg-gira 2s linear infinite!important}
 }
 .geg-nav--fixa{position:sticky;bottom:0;z-index:5}
+
+/* gráficos */
+.geg-grafico-titulo{font-weight:var(--geg-peso-secao);font-size:var(--geg-tam-secao);margin:0 0 8px}
+.geg-grafico-area{position:relative}
+.geg-grafico svg text{user-select:none}
+.geg-grafico-alvo{outline:none;cursor:crosshair}
+.geg-grafico-alvo:focus-visible{stroke:var(--geg-foco);stroke-width:2}
+.geg-grafico-dica{position:absolute;transform:translate(-50%,calc(-100% - 12px));pointer-events:none;background:var(--geg-texto);color:var(--geg-fundo);border-radius:12px;padding:6px 10px;font-size:12px;line-height:1.3;white-space:nowrap;box-shadow:var(--geg-sombra-menu);z-index:5}
+.geg-grafico-dica b{display:block;font-weight:700}
+.geg-grafico[data-linguagem=tecnico] .geg-grafico-dica{border-radius:2px;font-family:var(--geg-fonte-numeros)}
+.geg-grafico-legenda{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;color:var(--geg-texto-2)}
+.geg-grafico-legenda li{display:flex;align-items:center;gap:6px}
+.geg-grafico-legenda i{width:14px;height:3px;border-radius:2px;flex:none}
+.geg-grafico-legenda i[data-forma=ponto]{width:9px;height:9px;border-radius:50%}
+.geg-grafico-legenda i[data-forma=quadrado]{width:10px;height:10px;border-radius:2px}
+.geg-grafico-legenda b{color:var(--geg-texto);font-weight:700}
+.geg-grafico-rosca{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.geg-grafico-rosca .geg-grafico{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.geg-grafico-rosca svg{width:120px}
+.geg-grafico-rosca .geg-grafico-legenda{flex-direction:column;margin:0}
+.geg-grafico-dados{margin-top:8px;font-size:12.5px}
+.geg-grafico-dados summary{cursor:pointer;color:var(--geg-primaria-texto);font-weight:600}
+.geg-grafico-dados--oculto summary{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.geg-grafico-dados--oculto summary:focus-visible{position:static;width:auto;height:auto;clip:auto}
+.geg-grafico [data-papel=serie][pathLength]{stroke-dasharray:1;stroke-dashoffset:0;animation:geg-desenha calc(var(--geg-mov-longa)*2) var(--geg-mov-curva) both}
+.geg-grafico [data-papel=area]{animation:geg-aparece var(--geg-mov-longa) linear both;animation-delay:calc(var(--geg-mov-longa)*.8)}
+.geg-grafico [data-papel=barra]{transform-box:fill-box;transform-origin:50% 100%;animation:geg-cresce var(--geg-mov-longa) var(--geg-mov-curva) both}
+.geg-grafico [data-papel=barraH]{transform-box:fill-box;transform-origin:0 50%;animation:geg-cresce-x var(--geg-mov-longa) var(--geg-mov-curva) both}
+@keyframes geg-cresce-x{from{transform:scaleX(0)}}
+@keyframes geg-desenha{from{stroke-dashoffset:1}}
+@keyframes geg-cresce{from{transform:scaleY(0)}}

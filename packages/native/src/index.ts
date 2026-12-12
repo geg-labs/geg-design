@@ -8,4 +8,5 @@ export * from './componentes/entrada';
 export * from './componentes/feedback';
 export * from './componentes/navegacao';
 export * from './componentes/estrutura';
+export * from './componentes/graficos';
 export { CATALOGO, criarTemas, validarPerfil, PRESETS, type Perfil } from '@geg-labs/core';

@@ -13,4 +13,5 @@ export * from './componentes/navegacao';
 export * from './componentes/estrutura';
 export * from './componentes/progresso';
 export * from './componentes/dados';
+export * from './componentes/graficos';
 export { CATALOGO, criarTemas, validarPerfil, PRESETS, type Perfil } from '@geg-labs/core';

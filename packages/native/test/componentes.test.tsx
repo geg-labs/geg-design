@@ -97,3 +97,22 @@ describe('@geg-labs/native', () => {
     expect(N.familiasNecessarias(t)).toContain('PlusJakartaSans_800ExtraBold');
   });
 });
+
+describe('gráficos native', () => {
+  const dias = Array.from({ length: 30 }, (_, i) => 40 + (i % 7) * 5);
+  it('renderizam e expõem alvos acessíveis', async () => {
+    await render(
+      <N.GegProvider>
+        <N.GraficoLinha titulo="Prática" dados={{ series: [{ nome: 'Dez', valores: dias }], rotulosX: dias.map((_, i) => `${i + 1} dez`), unidade: 'min' }} />
+        <N.GraficoBarras dados={{ valores: [1, 2, 3], rotulos: ['a', 'b', 'c'], unidade: 'min' }} />
+        <N.GraficoRanking dados={{ itens: [['x', 3]] }} /><N.GraficoRosca dados={{ fatias: [['a', 1], ['b', 3]] }} />
+        <N.CalendarioMes dados={{ ano: 2026, mes: 11, valores: dias, hoje: 11 }} /><N.CalendarioLongo dados={{ fim: new Date(2026, 11, 12), valores: dias }} />
+        <N.GraficoMeta dados={{ valor: 5, meta: 10, esperado: 6 }} /><N.MiniGrafico valores={[1, 3, 2]} />
+      </N.GegProvider>,
+    );
+    expect(screen.getByLabelText('b: 2 min')).toBeTruthy();
+    expect(screen.getByLabelText('12 dez: 60')).toBeTruthy();
+    await fireEvent(screen.getByLabelText('b: 2 min'), 'pressIn');
+    expect(screen.getAllByText('2 min').length).toBeGreaterThan(0);
+  });
+});

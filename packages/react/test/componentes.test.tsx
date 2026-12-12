@@ -158,3 +158,33 @@ describe('@geg-labs/react', () => {
     expect(container.querySelectorAll('.geg-cobrinha path').length).toBe(2);
   });
 });
+
+describe('gráficos web', () => {
+  const dias = Array.from({ length: 30 }, (_, i) => 40 + (i % 7) * 5);
+  it('renderizam com descrição, alvos focáveis, legenda e sem violações', async () => {
+    const { container } = render(
+      <R.GegProvider>
+        <R.GraficoLinha titulo="Prática" dados={{ series: [{ nome: 'Dez', valores: dias }, { nome: 'Nov', valores: dias.map((v) => v - 5) }], rotulosX: dias.map((_, i) => `${i + 1} dez`), unidade: 'min' }} />
+        <R.GraficoBarras dados={{ valores: [1, 2, 3], rotulos: ['a', 'b', 'c'] }} />
+        <R.GraficoRanking dados={{ itens: [['x', 3], ['y', 1]] }} />
+        <R.GraficoRosca dados={{ fatias: [['a', 1], ['b', 3]], centro: { valor: '4' } }} />
+        <R.CalendarioMes dados={{ ano: 2026, mes: 11, valores: dias, hoje: 11 }} />
+        <R.CalendarioLongo dados={{ fim: new Date(2026, 11, 12), valores: dias }} />
+        <R.GraficoMeta dados={{ valor: 5, meta: 10, esperado: 6 }} />
+        <R.MiniGrafico valores={[1, 3, 2]} />
+      </R.GegProvider>,
+    );
+    expect(container.querySelectorAll('figure.geg-grafico')).toHaveLength(7);
+    expect(container.querySelector('desc')!.textContent).toMatch(/Prática/);
+    expect(screen.getByRole('img', { name: '1 dez: Dez: 40 min · Nov: 35 min' })).toBeTruthy();
+    expect(screen.getAllByText('Nov').length).toBeGreaterThan(0);
+    await semViolacoes(container);
+  });
+  it('setas percorrem os pontos e mostram a dica', () => {
+    render(<R.GegProvider><R.GraficoBarras dados={{ valores: [1, 2, 3], rotulos: ['a', 'b', 'c'], unidade: 'min' }} /></R.GegProvider>);
+    const a = screen.getByRole('img', { name: 'a: 1 min' }); fireEvent.focus(a);
+    expect(document.querySelector('.geg-grafico-dica')!.textContent).toBe('a1 min');
+    fireEvent.keyDown(a, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(screen.getByRole('img', { name: 'b: 2 min' }));
+  });
+});
