@@ -1,3 +1,6 @@
+> **Legado.** Guia "A · Laboratório" escrito para a GEG Store (Kotlin, views programáticas), antes da biblioteca.
+> Continua valendo como especificação da GEG Store. Para apps novos, use a biblioteca e [docs/](../README.md).
+
 # Componentes
 
 Todos estão na página **Componentes** do [Figma](https://www.figma.com/design/ZVnuHxZBYCavzsDaWTqVX5), com variante

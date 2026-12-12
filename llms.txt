@@ -1,0 +1,39 @@
+# GEG Labs Design System
+
+> Biblioteca de UI dos apps geg-labs para React (web) e React Native/Expo. Um perfil JSON por produto define cor, forma, tipografia, movimento e gráficos. Componentes e props em português.
+
+Comece por AGENTS.md. O catálogo é gerado do código e é a referência de API.
+
+## Essencial
+- [AGENTS.md](AGENTS.md): regras e mapa de leitura
+- [Catálogo de componentes](docs/catalogo.md): props, quando usar, acessibilidade
+- [Referência do perfil](docs/referencia/perfil.md): todos os campos e o que cada um muda
+
+## Guias
+- [Projeto novo](docs/guias/projeto-novo.md)
+- [Expo](docs/guias/expo.md)
+- [Migrar projeto](docs/guias/migrar-projeto.md)
+- [Compor telas](docs/guias/compor-telas.md)
+- [Componente do produto](docs/guias/componente-do-produto.md)
+- [Perfil: exportar, importar, validar](docs/guias/perfil.md)
+- [Atualizar versão](docs/guias/atualizar-versao.md)
+- [Prompt de integração para outros agentes](docs/prompt-integracao.md)
+
+## Fundamentos
+- [Princípios](docs/fundamentos/principios.md)
+- [Cor](docs/fundamentos/cor.md)
+- [Tipografia](docs/fundamentos/tipografia.md)
+- [Espaço e forma](docs/fundamentos/espaco-e-forma.md)
+- [Hierarquia visual](docs/fundamentos/hierarquia.md)
+- [Cobrinha](docs/fundamentos/cobrinha.md)
+- [Movimento](docs/fundamentos/movimento.md)
+- [Dados e gráficos](docs/fundamentos/dados.md)
+- [Acessibilidade](docs/fundamentos/acessibilidade.md)
+- [Antipadrões](docs/antipadroes.md)
+
+## Exemplos
+- [Exemplo web](examples/web/src/App.tsx)
+- [Exemplo Expo](examples/expo/App.tsx)
+
+## Opcional
+- [Especificação legada da GEG Store](docs/legado/tokens.md)

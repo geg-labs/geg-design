@@ -19,6 +19,7 @@ import { verificarContraste } from './verificar/contraste';
 import { cssDoPerfil } from './saida/css';
 import { androidDoPerfil } from './saida/android';
 import { figmaDoPerfil } from './saida/figma';
+import { catalogoMarkdown, perfilMarkdown } from './saida/docs';
 import type { Perfil } from './perfil/tipos';
 
 const [cmd = 'ajuda', ...args] = process.argv.slice(2);
@@ -74,6 +75,8 @@ switch (cmd) {
     escrever(join(raiz, 'web/tokens.css'), cssDoPerfil(PRESETS['geg-store'].perfil));
     escrever(join(raiz, 'web/tokens-padrao.css'), cssDoPerfil({}));
     for (const [k, v] of Object.entries(androidDoPerfil(PRESETS['geg-store'].perfil))) escrever(join(raiz, 'android/geg-store', k), v);
+    escrever(join(raiz, 'docs/catalogo.md'), catalogoMarkdown());
+    escrever(join(raiz, 'docs/referencia/perfil.md'), perfilMarkdown());
     escrever(join(raiz, 'figma/variaveis-geg-store.json'), JSON.stringify(figmaDoPerfil(PRESETS['geg-store'].perfil), null, 2) + '\n');
     break;
   }

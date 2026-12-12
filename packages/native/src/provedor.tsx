@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Easing, Platform, useColorScheme, View, type TextStyle, type ViewProps } from 'react-native';
-import { criarTemas, validarPerfil, resolverViz, PESOS_VIZ, type Perfil, type Tema, type Temas, type TemaPadrao, type ChaveFonte } from '@geg-labs/core';
+import { criarTemas, validarPerfil, resolverViz, PESOS_VIZ, type PerfilEntrada, type ResultadoValidacao, type Tema, type Temas, type TemaPadrao, type ChaveFonte } from '@geg-labs/core';
 
 export interface ValorGeg { temas: Temas; tema: Tema; modo: 'claro' | 'escuro'; reduzido: boolean }
 const Contexto = createContext<ValorGeg | null>(null);
 
-export interface GegProviderProps extends ViewProps { perfil?: Perfil; tema?: TemaPadrao; reduzido?: boolean; children?: ReactNode }
+export interface GegProviderProps extends ViewProps { perfil?: PerfilEntrada; tema?: TemaPadrao; reduzido?: boolean; children?: ReactNode }
 
 /** Aplica o perfil a tudo dentro. Segue Appearance (tema) e AccessibilityInfo (movimento reduzido). */
 export function GegProvider({ perfil, tema, reduzido, children, style, ...r }: GegProviderProps) {
@@ -18,8 +18,10 @@ export function GegProvider({ perfil, tema, reduzido, children, style, ...r }: G
     return () => { vivo = false; s?.remove?.(); };
   }, []);
   const red = reduzido ?? sisRed;
-  useAvisarPerfil(perfil);
-  const temas = useMemo(() => criarTemas(perfil, { reduzido: red }), [perfil, red]);
+  // Valida uma vez: valores inválidos são descartados (e avisados em desenvolvimento) antes de gerar o tema.
+  const validado = useMemo(() => (perfil ? validarPerfil(perfil) : null), [perfil]);
+  useAvisarPerfil(validado);
+  const temas = useMemo(() => criarTemas(validado?.perfil, { reduzido: red }), [validado, red]);
   const escolha = tema ?? temas.perfil.tema.padrao;
   const modo: 'claro' | 'escuro' = escolha === 'sistema' ? (esquema === 'dark' ? 'escuro' : 'claro') : escolha;
   const valor = useMemo(() => ({ temas, tema: temas[modo], modo, reduzido: red }), [temas, modo, red]);
@@ -78,13 +80,13 @@ export function curvas(tema: Tema) {
 }
 
 /** Em desenvolvimento, avisa no console sobre campos inválidos ou desconhecidos do perfil. */
-function useAvisarPerfil(perfil?: Perfil) {
+function useAvisarPerfil(r: ResultadoValidacao | null) {
   useEffect(() => {
     const g = globalThis as { process?: { env?: { NODE_ENV?: string } } };
-    if (!perfil || g.process?.env?.NODE_ENV === 'production') return;
-    const r = validarPerfil(perfil), m = [...r.erros, ...r.avisos.filter((a) => a.mensagem.includes('desconhecido'))];
+    if (!r || g.process?.env?.NODE_ENV === 'production') return;
+    const m = [...r.erros, ...r.avisos.filter((a) => a.mensagem.includes('desconhecido'))];
     if (m.length) console.warn(`[geg] perfil com problemas:\n${m.map((x) => `- ${x.caminho}: ${x.mensagem}`).join('\n')}`);
-  }, [perfil]);
+  }, [r]);
 }
 
 /** `useNativeDriver` só onde existe (iOS/Android). Na web (react-native-web), cai para JS sem aviso. */

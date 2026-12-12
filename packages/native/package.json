@@ -26,22 +26,22 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "scripts": {
     "build": "tsup",
     "test": "jest",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "@geg-labs/core": "workspace:^"
-  },
   "peerDependencies": {
+    "@geg-labs/core": "workspace:^",
     "react": ">=19",
     "react-native": ">=0.78",
     "react-native-svg": ">=15"
   },
   "devDependencies": {
+    "@geg-labs/core": "workspace:*",
     "@babel/core": "^7.26.0",
     "@react-native/babel-preset": "^0.89.0",
     "@testing-library/react-native": "^14.1.1",

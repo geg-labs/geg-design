@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
-import { criarTemas, validarPerfil, variaveisCss, type Perfil, type Tema, type Temas, type TemaPadrao } from '@geg-labs/core';
+import { criarTemas, validarPerfil, variaveisCss, type PerfilEntrada, type ResultadoValidacao, type Tema, type Temas, type TemaPadrao } from '@geg-labs/core';
 
 export interface ValorGeg { temas: Temas; tema: Tema; modo: 'claro' | 'escuro'; reduzido: boolean }
 const Contexto = createContext<ValorGeg | null>(null);
@@ -19,7 +19,7 @@ function usePreferencia(consulta: string): boolean {
 
 export interface GegProviderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Perfil do produto (o JSON exportado no playground ou criado com `geg-ds init`). */
-  perfil?: Perfil;
+  perfil?: PerfilEntrada;
   /** Tema. Padrão: `perfil.tema.padrao`, que por padrão segue o sistema. */
   tema?: TemaPadrao;
   /** Força movimento reduzido. Padrão: segue `prefers-reduced-motion`. */
@@ -35,8 +35,10 @@ export function GegProvider({ perfil, tema, reduzido, children, className, style
   const sistemaEscuro = usePreferencia('(prefers-color-scheme: dark)');
   const sistemaReduzido = usePreferencia('(prefers-reduced-motion: reduce)');
   const red = reduzido ?? sistemaReduzido;
-  useAvisarPerfil(perfil);
-  const temas = useMemo(() => criarTemas(perfil, { reduzido: red }), [perfil, red]);
+  // Valida uma vez: valores inválidos são descartados (e avisados em desenvolvimento) antes de gerar o tema.
+  const validado = useMemo(() => (perfil ? validarPerfil(perfil) : null), [perfil]);
+  useAvisarPerfil(validado);
+  const temas = useMemo(() => criarTemas(validado?.perfil, { reduzido: red }), [validado, red]);
   const escolha = tema ?? temas.perfil.tema.padrao;
   const modo: 'claro' | 'escuro' = escolha === 'sistema' ? (sistemaEscuro ? 'escuro' : 'claro') : escolha;
   const t = temas[modo];
@@ -69,11 +71,11 @@ export function useGeg(): ValorGeg {
 export const useTema = () => useGeg().tema;
 
 /** Em desenvolvimento, avisa no console sobre campos inválidos ou desconhecidos do perfil. */
-function useAvisarPerfil(perfil?: Perfil) {
+function useAvisarPerfil(r: ResultadoValidacao | null) {
   useEffect(() => {
     const g = globalThis as { process?: { env?: { NODE_ENV?: string } } };
-    if (!perfil || g.process?.env?.NODE_ENV === 'production') return;
-    const r = validarPerfil(perfil), m = [...r.erros, ...r.avisos.filter((a) => a.mensagem.includes('desconhecido'))];
+    if (!r || g.process?.env?.NODE_ENV === 'production') return;
+    const m = [...r.erros, ...r.avisos.filter((a) => a.mensagem.includes('desconhecido'))];
     if (m.length) console.warn(`[geg] perfil com problemas:\n${m.map((x) => `- ${x.caminho}: ${x.mensagem}`).join('\n')}`);
-  }, [perfil]);
+  }, [r]);
 }

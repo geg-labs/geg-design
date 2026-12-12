@@ -1,75 +1,88 @@
-# Design geg-labs · A · Laboratório
+# GEG Labs Design System · A · Laboratório
 
-Guia visual comum dos apps e sites da geg-labs. Nasceu na [GEG Store](https://github.com/geg-labs/geg-store) e vale
-para **Android** (views programáticas, sem Compose/AppCompat) e **web** (CSS puro).
+Biblioteca de UI comum dos apps e sites da geg-labs, para **React (web)** e **React Native / Expo**.
+Cada produto tem um **perfil** (`geg.perfil.json`) com a sua cor, forma, tipografia, cobrinha, movimento e gráficos.
+O perfil é montado no playground, exportado e lido direto pela biblioteca.
 
-**Figma (biblioteca):** https://www.figma.com/design/ZVnuHxZBYCavzsDaWTqVX5
-- **Capa**: resumo e níveis de aderência.
-- **Fundamentos**: cores (claro/escuro), tipografia, medidas, sombras e ícones (`ic/*`).
-- **Componentes**: Botão de ação, Botão de diálogo, Chip de filtro, Chip de ação, Interruptor, Campo, Item de menu,
-  Menu, Diálogo, Ícone de app, Cartão de app e Cabeçalho, cada um com variante `Tema=Claro/Escuro`.
-
-Mudar algo aqui (e no Figma) muda o ponto de partida dos **próximos** MVPs. Apps que já existem só acompanham se
-forem nível Estrito ou se você pedir.
-O arquivo está no plano Starter: só 1 modo por coleção de variáveis (por isso há duas coleções, "Cor · Claro" e
-"Cor · Escuro", e as variantes `Tema`) e não dá para publicar como biblioteca. Para usar em outro arquivo, copie os
-componentes de lá.
-
-## Documentos
-| Arquivo | Conteúdo |
+| | |
 |---|---|
-| [tokens.md](tokens.md) | cores, tipografia, medidas, raios e sombras, com os nomes no Android e na web |
-| [componentes.md](componentes.md) | anatomia e medidas de cada componente |
-| [movimento.md](movimento.md) | durações, curvas e animações características |
-| [icones.md](icones.md) | ícones de interface e ícone de app |
-| [web/tokens.css](web/tokens.css) | variáveis CSS prontas, com tema claro/escuro |
+| Playground | `pnpm playground` (ou o build em `apps/playground/dist`) |
+| Agentes | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) |
+| Componentes | [docs/catalogo.md](docs/catalogo.md) |
+| Documentação | [docs/](docs/README.md) |
+| Figma | https://www.figma.com/design/ZVnuHxZBYCavzsDaWTqVX5 |
+
+## Pacotes
+| Pacote | Para |
+|---|---|
+| `@geg-labs/core` | Perfil (tipos, validação, migração v1→v2, presets), temas claro/escuro, movimento, cobrinha, ícones, gráficos, CLI `geg-ds` |
+| `@geg-labs/react` | Componentes web e `styles.css` (variáveis `--geg-*`, sem CSS-in-JS) |
+| `@geg-labs/native` | Componentes Expo / React Native (`Animated` + `react-native-svg`, sem Reanimated) |
+| `@geg-labs/fonts` | Fontes web (woff2 variáveis, latin + latin-ext) |
+
+## Instalar
+As versões saem como `.tgz` em [GitHub Releases](https://github.com/geg-labs/geg-design/releases). Troque `1.0.0` pela versão.
+
+```bash
+V=1.0.0; R=https://github.com/geg-labs/geg-design/releases/download/v$V
+npm i $R/geg-labs-core-$V.tgz $R/geg-labs-react-$V.tgz $R/geg-labs-fonts-$V.tgz
+```
+
+```tsx
+import '@geg-labs/react/styles.css';
+import '@geg-labs/fonts/jakarta.css';
+import '@geg-labs/fonts/nunito.css';
+import perfil from './geg.perfil.json';
+import { GegProvider, Botao } from '@geg-labs/react';
+
+<GegProvider perfil={perfil}><Botao>Começar</Botao></GegProvider>
+```
+
+Expo e o passo a passo completo: [docs/guias/projeto-novo.md](docs/guias/projeto-novo.md) e [docs/guias/expo.md](docs/guias/expo.md).
 
 ## Princípios
-1. **Puxa do logo.** O verde em gradiente (`#74C01C` → `#00940F`) e o padrão orgânico de faixas são a assinatura.
-   Aparecem no cabeçalho e no ícone, não espalhados pela tela inteira.
-2. **Cartões flutuando sobre o gradiente.** Superfícies claras (ou escuras) com raio grande, sobrepondo o cabeçalho.
-3. **Pílulas e tons, não bordas.** Botões e chips são pílulas preenchidas ou tonais (fundo suave + texto forte), sem contorno.
-4. **Claro e escuro sempre.** Todo token tem os dois valores; no escuro, nada de sombra: borda branca a 6%.
-5. **Movimento curto e com propósito.** 150–360 ms, sem bibliotecas; respeite "animações desligadas" do sistema.
-6. **Sem dependências à toa.** Android: views próprias com `Canvas`/`Path` e `ValueAnimator`. Web: CSS e um pouco de JS.
-7. **Texto em português, curto e direto.** Mensagens de erro no formato `O que houve · o que fazer`.
+1. **Puxa do logo.** Gradiente da marca e a **cobrinha** (faixas orgânicas) são a assinatura: cabeçalho, ícone e progresso. Não espalhe pela tela.
+2. **Cartões sobre o cabeçalho.** Superfícies com raio, sobre o fundo; o cabeçalho colorido fica atrás.
+3. **Pílulas e tons, não bordas.** Ações preenchidas ou tonais.
+4. **Claro e escuro sempre.** Todo papel de cor tem os dois valores, gerados da cor da marca.
+5. **Movimento curto e com propósito**, e sempre com versão reduzida.
+6. **Sem dependências à toa.** CSS com variáveis na web; `Animated` e SVG no nativo.
+7. **Texto em português, curto e direto.** Erros no formato `O que houve · o que fazer`.
 
-## Para que serve
-É o **ponto de partida** de cada app, não uma regra fixa. O MVP nasce com este visual (cores, fontes, componentes,
-movimento), o que dá a todos os apps o mesmo ar de família desde o primeiro build. Depois, cada app segue o seu caminho:
-pode ter funcionalidades e componentes próprios e acabar com cores, fontes e outros elementos diferentes.
-
-O que vale a pena manter em comum mesmo quando o app diverge:
-- os **princípios** acima (claro e escuro, pílulas e tons, movimento curto, sem dependências à toa, texto curto em português);
-- o **ícone de app** no estilo da casa (gradiente, faixas onduladas, glifo branco), mesmo em outra cor;
-- os **nomes dos tokens** (`fundo`, `superficie`, `primaria`, `erro`…), mesmo com outros valores, para trocar o visual num lugar só.
-
-## Quanto seguir
-Cada projeto diz no seu `CLAUDE.md` quanto segue o guia:
+## Para que serve e quanto seguir
+É o **ponto de partida** de cada app: o MVP nasce com este visual, o que dá a todos o mesmo ar de família. Depois,
+cada app pode seguir o seu caminho. Cada projeto declara no `CLAUDE.md` (ou `AGENTS.md`) quanto segue:
 
 | Nível | No MVP | Depois do MVP |
 |---|---|---|
-| **Base** (padrão) | sai igual ao guia | cores, fontes e componentes podem mudar conforme o app pedir; registre as mudanças no próprio projeto |
-| **Estrito** | igual ao guia | continua igual; mudança visual vai primeiro para o guia e o Figma |
-| **Livre** | o guia é só inspiração | tudo é do projeto |
-
-Na dúvida, use **Base**. A GEG Store é **Estrito**: foi de onde o guia saiu e serve de implementação de referência.
-
-### Como declarar no projeto
-No `CLAUDE.md` (ou README) do repositório:
+| **Base** (padrão) | sai igual ao guia | o perfil e componentes do produto podem mudar; registre as diferenças no projeto |
+| **Estrito** | igual ao guia | mudança visual vai primeiro para o design system |
+| **Livre** | só inspiração | tudo é do projeto |
 
 ```md
 ## Design
-Começou do guia geg-labs (https://github.com/geg-labs/geg-design), nível **Base**.
-Figma: https://www.figma.com/design/ZVnuHxZBYCavzsDaWTqVX5
-Diferenças deste app: <cores, fontes ou componentes que mudaram e por quê>.
+GEG Labs Design System (https://github.com/geg-labs/geg-design), nível **Base**, versão 1.x.
+Perfil: geg.perfil.json. Componentes do produto: src/ui/. Diferenças: <o que mudou e por quê>.
 ```
 
-Com nível Base, o Claude usa o guia para montar o MVP e, depois, segue o que o projeto já tem (e a lista de
-diferenças) em vez de "corrigir" o app de volta para o guia.
+O que vale manter mesmo quando o app diverge: os princípios, o **ícone de app** no estilo da casa e os **nomes dos papéis de cor**.
 
-## Fontes
-Plus Jakarta Sans (Medium, SemiBold, Bold, ExtraBold) e JetBrains Mono Medium, ambas OFL (Google Fonts).
-- **Android**: `.ttf` em `app/src/main/assets/fonts/` com a licença junto; carregar com `Typeface.createFromAsset`
-  (ver `object Fonts` na GEG Store) e cair nas fontes do sistema se falhar.
-- **Web**: Google Fonts ou os arquivos servidos pelo próprio site (`@font-face`), com `font-display: swap`.
+A GEG Store (Kotlin) é **Estrito** e consome os tokens gerados (`geg-ds android`). A especificação dela está em [docs/legado/](docs/legado/tokens.md).
+
+## Estável e experimental
+Estável é o que um produto adotou; tem garantia de semver. Experimental fica em `@geg-labs/*/experimental`
+(linguagens de gráfico editorial, técnico e bloco; alternativas de movimento) ou no laboratório
+([labs/exploracao-2026-12.html](labs/exploracao-2026-12.html)). Nada foi apagado. O que cada campo do perfil faz de
+fato está em [docs/referencia/perfil.md](docs/referencia/perfil.md).
+
+## Desenvolvimento
+```bash
+pnpm i
+pnpm verificar      # build, tipos e testes de todos os pacotes
+pnpm playground     # playground em http://localhost:5173
+pnpm gerar          # regenera docs, schema, tokens.css, colors.xml e variáveis do Figma
+pnpm changeset      # descreve a mudança para a próxima versão
+```
+
+Estrutura: `packages/` (biblioteca), `apps/playground`, `examples/web`, `examples/expo`, `docs/`, `labs/`.
+`web/`, `android/` e `figma/` têm os tokens da GEG Store gerados pelo core.

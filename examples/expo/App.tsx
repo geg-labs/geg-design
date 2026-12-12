@@ -39,7 +39,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       {/* 2) Um GegProvider na raiz, com o mesmo perfil exportado do playground. */}
-      <GegProvider perfil={perfil as Perfil} tema={tema}>
+      <GegProvider perfil={perfil} tema={tema}>
         <NotificacoesProvider>
           <Casca tema={tema} setTema={setTema} />
         </NotificacoesProvider>

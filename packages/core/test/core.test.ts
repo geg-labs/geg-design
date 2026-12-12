@@ -127,3 +127,12 @@ describe('saídas e geometria', () => {
     expect(Object.keys(ICONES).length).toBeGreaterThan(50);
   });
 });
+
+describe('docs gerados', () => {
+  it('docs/catalogo.md e docs/referencia/perfil.md estão atualizados (rode pnpm gerar)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { catalogoMarkdown, perfilMarkdown } = await import('../src/saida/docs');
+    expect(readFileSync(new URL('../../../docs/catalogo.md', import.meta.url), 'utf8')).toBe(catalogoMarkdown());
+    expect(readFileSync(new URL('../../../docs/referencia/perfil.md', import.meta.url), 'utf8')).toBe(perfilMarkdown());
+  });
+});

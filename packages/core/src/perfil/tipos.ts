@@ -63,3 +63,10 @@ export interface PerfilCompleto {
   tema: R<Perfil['tema']>;
   icone: R<Perfil['icone']>;
 }
+
+/**
+ * O que os provedores aceitam: um Perfil tipado ou o JSON importado do playground
+ * (`import perfil from './geg.perfil.json'`, cujo tipo o TS alarga para string/number).
+ * A validação acontece em tempo de execução, com aviso no console em desenvolvimento.
+ */
+export type PerfilEntrada = Perfil | { readonly [campo: string]: unknown };

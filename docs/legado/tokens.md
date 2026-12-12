@@ -1,7 +1,10 @@
+> **Legado.** Guia "A · Laboratório" escrito para a GEG Store (Kotlin, views programáticas), antes da biblioteca.
+> Continua valendo como especificação da GEG Store. Para apps novos, use a biblioteca e [docs/](../README.md).
+
 # Tokens
 
 Nomes iguais em todas as plataformas. **Android**: `R.color.<nome>` com hífen virando `_`, em `res/values/colors.xml`
-(claro) e `res/values-night/colors.xml` (escuro). **Web**: `var(--geg-<nome>)` (ver [web/tokens.css](web/tokens.css)).
+(claro) e `res/values-night/colors.xml` (escuro). **Web**: `var(--geg-<nome>)` (ver [web/tokens.css](../../web/tokens.css)).
 No Figma, as variáveis estão em "Cor · Claro" e "Cor · Escuro".
 
 ## Cores

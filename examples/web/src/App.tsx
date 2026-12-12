@@ -3,7 +3,7 @@ import perfil from '../geg.perfil.json';
 import {
   GegProvider, NotificacoesProvider, useNotificacao, Estrutura, Cabecalho, Conteudo, TituloSecao, Grupo, Item, Cartao, Kpi,
   IconeApp, Icone, Etiqueta, Chip, Botao, BotaoIcone, ProgressoOnda, CalendarioMes, GraficoLinha, GraficoBarras, GraficoMeta,
-  Tabela, Campo, Selecao, Interruptor, Segmentado, Dialogo, Alerta, Vazio, type Ordem, type Perfil,
+  Tabela, Campo, Selecao, Interruptor, Segmentado, Dialogo, Alerta, Vazio, type Ordem,
 } from '@geg-labs/react';
 import { minutos, anterior, sessoes } from './dados';
 import { Metronomo } from './Metronomo';
@@ -14,7 +14,7 @@ export function App() {
   const [tema, setTema] = useState<'sistema' | 'claro' | 'escuro'>('sistema');
   return (
     // 2) Um GegProvider na raiz com o perfil exportado do playground.
-    <GegProvider perfil={perfil as Perfil} tema={tema}>
+    <GegProvider perfil={perfil} tema={tema}>
       <NotificacoesProvider>
         <Casca tema={tema} setTema={setTema} />
       </NotificacoesProvider>
