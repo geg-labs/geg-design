@@ -1,184 +1,227 @@
-/*
- * geg-labs · Design A · Laboratório — tokens para web.
- * Guia: https://github.com/geg-labs/geg-design
- * Figma: https://www.figma.com/design/ZVnuHxZBYCavzsDaWTqVX5
- *
- * Tema: segue o sistema; force com <html data-theme="light"> ou <html data-theme="dark">.
- * Fontes: carregue Plus Jakarta Sans (500, 600, 700, 800) e JetBrains Mono (500), ex.:
- * https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap
- */
+/* GEG Labs Design System · perfil "GEG Store" · gerado por @geg-labs/core. Não edite à mão. */
 
 :root {
   color-scheme: light dark;
-
-  /* Cores · claro */
   --geg-fundo: #F2F6EF;
   --geg-superficie: #FFFFFF;
   --geg-superficie-2: #F4F7F2;
   --geg-texto: #0F1A12;
   --geg-texto-2: #5F6E63;
+  --geg-contorno: #E1E7DE;
+  --geg-contorno-forte: #C0C6BF;
+  --geg-borda-controle: #757D74;
+  --geg-neutro-tonal: #EBF0E8;
+  --geg-esqueleto: #E4EBE1;
+  --geg-trilho: #E2E9DF;
+  --geg-interruptor-off: #C9D2C6;
   --geg-primaria: #168A14;
+  --geg-primaria-hover: #117A0F;
+  --geg-primaria-pressionada: #036003;
   --geg-sobre-primaria: #FFFFFF;
   --geg-primaria-suave: #E3F3DC;
   --geg-sobre-primaria-suave: #146C12;
-  --geg-erro: #C62A1E;
-  --geg-erro-suave: #FDECEA;
-  --geg-esqueleto: #E4EBE1;
-  --geg-trilho: #E2E9DF;
-  --geg-contorno: #E1E7DE;
-  --geg-neutro-tonal: #EBF0E8;
-  --geg-interruptor-off: #C9D2C6;
+  --geg-primaria-sutil: #EFFBEE;
+  --geg-primaria-texto: #168A14;
+  --geg-foco: #168A14;
+  --geg-bolinha-ligada: #FFFFFF;
   --geg-cabecalho-inicio: #7CC51E;
   --geg-cabecalho-fim: #00930F;
-
-  --geg-gradiente: linear-gradient(135deg, var(--geg-cabecalho-inicio), var(--geg-cabecalho-fim));
-  --geg-sombra-cartao: 0 4px 8px rgb(13 51 13 / 0.08);
-  --geg-borda-cartao: none; /* também em menus e diálogos */
-  --geg-sombra-menu: 0 10px 28px rgb(0 0 0 / 0.22);
-
-  /* Tipografia */
-  --geg-fonte: "Plus Jakarta Sans", system-ui, sans-serif;
-  --geg-fonte-mono: "JetBrains Mono", ui-monospace, monospace;
-  --geg-titulo-app: 800 24px/30px var(--geg-fonte);
-  --geg-titulo-secao: 700 18px/24px var(--geg-fonte);
-  --geg-cartao-nome: 700 16px/22px var(--geg-fonte);
-  --geg-cartao-meta: 500 13px/18px var(--geg-fonte);
-  --geg-botao: 700 14px/18px var(--geg-fonte);
-  --geg-corpo: 500 14px/20px var(--geg-fonte);
-  --geg-rotulo: 600 12px/16px var(--geg-fonte);
-  --geg-dev: 500 12px/18px var(--geg-fonte-mono);
-
-  /* Espaços */
-  --geg-espaco-4: 4px;
-  --geg-espaco-6: 6px;
-  --geg-espaco-8: 8px;
-  --geg-espaco-10: 10px;
-  --geg-espaco-12: 12px;
-  --geg-espaco-14: 14px;
-  --geg-espaco-16: 16px;
-  --geg-espaco-20: 20px;
-  --geg-espaco-24: 24px;
-
-  /* Raios */
-  --geg-raio-caixa: 14px;
-  --geg-raio-menu: 16px;
+  --geg-sobre-cabecalho: #FFFFFF;
+  --geg-cabecalho-chip-tonal: rgb(255 255 255 / .16);
+  --geg-cabecalho-chip-borda: rgb(255 255 255 / .35);
+  --geg-cabecalho-chip-fundo: #FFFFFF;
+  --geg-cabecalho-chip-texto: #146C12;
+  --geg-icone-inicio: #7CC51E;
+  --geg-icone-fim: #00930F;
+  --geg-sucesso: #107823;
+  --geg-sucesso-suave: #E8F9E7;
+  --geg-sobre-sucesso-suave: #075E18;
+  --geg-aviso: #89570A;
+  --geg-aviso-suave: #FFF1E2;
+  --geg-sobre-aviso-suave: #6C4303;
+  --geg-erro: #C62A1E;
+  --geg-erro-suave: #FDECEA;
+  --geg-sobre-erro: #FFFFFF;
+  --geg-sobre-erro-suave: #B3261E;
+  --geg-info: #0465AF;
+  --geg-info-suave: #EBF5FF;
+  --geg-sobre-info-suave: #094F88;
+  --geg-sombra-superficie: 0 4px 8px #0D330D14;
+  --geg-borda-superficie: 1px solid transparent;
+  --geg-sombra-menu: 0 10px 28px rgb(0 0 0 / .18);
+  --geg-veu: rgb(0 0 0 / .4);
+  --geg-borda-cartao: 1px solid transparent;
+  --geg-sombra-cartao: 0 4px 8px #0D330D14;
+  --geg-gradiente-cabecalho: linear-gradient(135deg, #7CC51E, #00930F);
+  --geg-tinta-cabecalho: #FFFFFF;
+  --geg-gradiente-icone: linear-gradient(135deg, #7CC51E, #00930F);
+  --geg-cobrinha-cor: #FFFFFF;
+  --geg-cobrinha-opacidade: 0.09;
+  --geg-cobrinha-traco: 1;
+  --geg-raio-controle: 999px;
+  --geg-raio-campo: 14px;
   --geg-raio-cartao: 20px;
-  --geg-raio-dialogo: 28px;
-  --geg-raio-pilula: 999px;
-
-  /* Movimento */
-  --geg-rapido: 150ms;
-  --geg-medio: 250ms;
-  --geg-lento: 360ms;
-  --geg-curva: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --geg-raio-chip: 999px;
+  --geg-raio-etiqueta: 999px;
+  --geg-altura-controle: 40px;
+  --geg-margem: 16px;
+  --geg-vao: 10px;
+  --geg-linha: 56px;
+  --geg-linha-tabela: 40px;
+  --geg-alvo-toque: 44px;
+  --geg-fonte: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --geg-fonte-numeros: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --geg-altura-linha: 1.45;
+  --geg-peso-titulo: 800;
+  --geg-peso-item: 700;
+  --geg-peso-botao: 700;
+  --geg-peso-secao: 700;
+  --geg-peso-meta: 500;
+  --geg-peso-navegacao: 600;
+  --geg-peso-corpo: 500;
+  --geg-tam-corpo: 14px;
+  --geg-tam-titulo: 21px;
+  --geg-tam-secao: 13px;
+  --geg-tam-item: 15px;
+  --geg-tam-meta: 12.5px;
+  --geg-tam-secaoCor: var(--geg-texto-2);
+  --geg-tam-secaoAntes: 18px;
+  --geg-tam-secaoMaiuscula: uppercase;
+  --geg-tam-tituloGrande: 28px;
+  --geg-tam-display: 34px;
+  --geg-tam-legenda: 12px;
+  --geg-mov-micro: 100ms;
+  --geg-mov-curta: 200ms;
+  --geg-mov-media: 260ms;
+  --geg-mov-longa: 380ms;
+  --geg-mov-curva: cubic-bezier(0.2,0.7,0.3,1);
+  --geg-mov-curva-enfase: linear(0, 0.022, 0.078, 0.155, 0.245, 0.339, 0.434, 0.524, 0.607, 0.682, 0.749, 0.806, 0.855, 0.895, 0.928, 0.954, 0.975, 0.99, 1.002, 1.01, 1.015, 1.018, 1.02, 1.02, 1.019, 1.018, 1.016, 1.014, 1.013, 1.011, 1.009, 1.007, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1, 1);
+  --geg-mov-curva-saida: cubic-bezier(.3,0,1,1);
+  --geg-mov-curva-padrao: cubic-bezier(.2,0,0,1);
+  --geg-mov-desloc: 16px;
+  --geg-mov-escala: 0.96;
+  --geg-mov-cascata: 60ms;
+  --geg-onda-amp: 2;
+  --geg-onda-ciclo: 1500ms;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="claro"]):not([data-theme="light"]) {
     --geg-fundo: #0B110D;
     --geg-superficie: #151E18;
     --geg-superficie-2: #1B251E;
     --geg-texto: #E7EFE8;
     --geg-texto-2: #93A396;
+    --geg-contorno: #26302A;
+    --geg-contorno-forte: #494F49;
+    --geg-borda-controle: #818980;
+    --geg-neutro-tonal: #243028;
+    --geg-esqueleto: #212B24;
+    --geg-trilho: #26332A;
+    --geg-interruptor-off: #3A463D;
     --geg-primaria: #5BCB2E;
+    --geg-primaria-hover: #93DD8D;
+    --geg-primaria-pressionada: #BBECB6;
     --geg-sobre-primaria: #06210A;
     --geg-primaria-suave: #1C3A1D;
     --geg-sobre-primaria-suave: #8EE06A;
-    --geg-erro: #FF7A6E;
-    --geg-erro-suave: #3A1C1A;
-    --geg-esqueleto: #212B24;
-    --geg-trilho: #26332A;
-    --geg-contorno: #26302A;
-    --geg-neutro-tonal: #243028;
-    --geg-interruptor-off: #3A463D;
+    --geg-primaria-sutil: #023802;
+    --geg-primaria-texto: #93DD8D;
+    --geg-foco: #5BCB2E;
+    --geg-bolinha-ligada: #06210A;
     --geg-cabecalho-inicio: #3F7F12;
     --geg-cabecalho-fim: #05570E;
+    --geg-icone-inicio: #3F7F12;
+    --geg-icone-fim: #05570E;
+    --geg-sucesso: #8BD28D;
+    --geg-sucesso-suave: #182F19;
+    --geg-sobre-sucesso-suave: #AFE4B0;
+    --geg-aviso: #EFB062;
+    --geg-aviso-suave: #382409;
+    --geg-sobre-aviso-suave: #FBCA93;
+    --geg-erro: #FF7A6E;
+    --geg-erro-suave: #3A1C1A;
+    --geg-sobre-erro: #2A0906;
+    --geg-sobre-erro-suave: #FF8A7E;
+    --geg-info: #8BC3FD;
+    --geg-info-suave: #142A41;
+    --geg-sobre-info-suave: #B5D8FE;
+    --geg-sombra-superficie: none;
+    --geg-borda-superficie: 1px solid rgb(255 255 255 / .07);
+    --geg-sombra-menu: 0 10px 28px rgb(0 0 0 / .5);
+    --geg-veu: rgb(0 0 0 / .55);
+    --geg-borda-cartao: 1px solid rgb(255 255 255 / .07);
     --geg-sombra-cartao: none;
-    --geg-borda-cartao: 1px solid rgb(255 255 255 / 0.06);
-  }
+    --geg-gradiente-cabecalho: linear-gradient(135deg, #3F7F12, #05570E);
+    --geg-gradiente-icone: linear-gradient(135deg, #3F7F12, #05570E);
+}
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="escuro"], :root[data-theme="dark"] {
   color-scheme: dark;
   --geg-fundo: #0B110D;
   --geg-superficie: #151E18;
   --geg-superficie-2: #1B251E;
   --geg-texto: #E7EFE8;
   --geg-texto-2: #93A396;
+  --geg-contorno: #26302A;
+  --geg-contorno-forte: #494F49;
+  --geg-borda-controle: #818980;
+  --geg-neutro-tonal: #243028;
+  --geg-esqueleto: #212B24;
+  --geg-trilho: #26332A;
+  --geg-interruptor-off: #3A463D;
   --geg-primaria: #5BCB2E;
+  --geg-primaria-hover: #93DD8D;
+  --geg-primaria-pressionada: #BBECB6;
   --geg-sobre-primaria: #06210A;
   --geg-primaria-suave: #1C3A1D;
   --geg-sobre-primaria-suave: #8EE06A;
-  --geg-erro: #FF7A6E;
-  --geg-erro-suave: #3A1C1A;
-  --geg-esqueleto: #212B24;
-  --geg-trilho: #26332A;
-  --geg-contorno: #26302A;
-  --geg-neutro-tonal: #243028;
-  --geg-interruptor-off: #3A463D;
+  --geg-primaria-sutil: #023802;
+  --geg-primaria-texto: #93DD8D;
+  --geg-foco: #5BCB2E;
+  --geg-bolinha-ligada: #06210A;
   --geg-cabecalho-inicio: #3F7F12;
   --geg-cabecalho-fim: #05570E;
+  --geg-icone-inicio: #3F7F12;
+  --geg-icone-fim: #05570E;
+  --geg-sucesso: #8BD28D;
+  --geg-sucesso-suave: #182F19;
+  --geg-sobre-sucesso-suave: #AFE4B0;
+  --geg-aviso: #EFB062;
+  --geg-aviso-suave: #382409;
+  --geg-sobre-aviso-suave: #FBCA93;
+  --geg-erro: #FF7A6E;
+  --geg-erro-suave: #3A1C1A;
+  --geg-sobre-erro: #2A0906;
+  --geg-sobre-erro-suave: #FF8A7E;
+  --geg-info: #8BC3FD;
+  --geg-info-suave: #142A41;
+  --geg-sobre-info-suave: #B5D8FE;
+  --geg-sombra-superficie: none;
+  --geg-borda-superficie: 1px solid rgb(255 255 255 / .07);
+  --geg-sombra-menu: 0 10px 28px rgb(0 0 0 / .5);
+  --geg-veu: rgb(0 0 0 / .55);
+  --geg-borda-cartao: 1px solid rgb(255 255 255 / .07);
   --geg-sombra-cartao: none;
-  --geg-borda-cartao: 1px solid rgb(255 255 255 / 0.06);
+  --geg-gradiente-cabecalho: linear-gradient(135deg, #3F7F12, #05570E);
+  --geg-gradiente-icone: linear-gradient(135deg, #3F7F12, #05570E);
 }
 
-:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="claro"], :root[data-theme="light"] {
+  color-scheme: light;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --geg-rapido: 0ms; --geg-medio: 0ms; --geg-lento: 0ms; }
+  :root {
+    --geg-mov-curta: 150ms;
+    --geg-mov-media: 150ms;
+    --geg-mov-longa: 150ms;
+    --geg-mov-curva: cubic-bezier(0.4,0,0.2,1);
+    --geg-mov-curva-enfase: cubic-bezier(0.4,0,0.2,1);
+    --geg-mov-desloc: 0px;
+    --geg-mov-escala: 1;
+    --geg-mov-cascata: 0ms;
+    --geg-onda-amp: 0;
 }
-
-/* Base e componentes mínimos (opcionais) */
-body {
-  margin: 0;
-  background: var(--geg-fundo);
-  color: var(--geg-texto);
-  font: var(--geg-corpo);
-}
-
-.geg-cartao {
-  background: var(--geg-superficie);
-  border-radius: var(--geg-raio-cartao);
-  box-shadow: var(--geg-sombra-cartao);
-  border: var(--geg-borda-cartao);
-  padding: var(--geg-espaco-14);
-}
-
-.geg-botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--geg-espaco-6);
-  min-height: 36px;
-  padding: 9px 16px;
-  border: 0;
-  border-radius: var(--geg-raio-pilula);
-  background: var(--geg-primaria);
-  color: var(--geg-sobre-primaria);
-  font: var(--geg-botao);
-  cursor: pointer;
-  transition: filter var(--geg-rapido) ease-out, opacity var(--geg-rapido) ease-out;
-}
-.geg-botao:hover { filter: brightness(1.06); }
-.geg-botao:focus-visible { outline: 2px solid var(--geg-primaria); outline-offset: 2px; }
-.geg-botao--tonal { background: var(--geg-primaria-suave); color: var(--geg-sobre-primaria-suave); }
-.geg-botao--neutro { background: var(--geg-neutro-tonal); color: var(--geg-texto); }
-.geg-botao--erro { background: var(--geg-erro-suave); color: var(--geg-erro); }
-
-.geg-campo {
-  box-sizing: border-box;
-  height: 48px;
-  padding: 0 var(--geg-espaco-16);
-  border: 0;
-  border-radius: var(--geg-raio-caixa);
-  background: var(--geg-superficie-2);
-  color: var(--geg-texto);
-  font: var(--geg-corpo);
-}
-.geg-campo::placeholder { color: var(--geg-texto-2); }
-.geg-campo:focus-visible { outline: 2px solid var(--geg-primaria); }
-
-.geg-cabecalho {
-  background: var(--geg-gradiente);
-  color: #FFFFFF;
 }

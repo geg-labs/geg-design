@@ -1,0 +1,546 @@
+{
+  "store": {
+    "$schema": "geg-labs/produto@1",
+    "nome": "GEG Store",
+    "glifo": "flask",
+    "marca": "#168A14",
+    "sobrescrever": {
+      "claro": {
+        "fundo": "#F2F6EF",
+        "superficie": "#FFFFFF",
+        "superficie-2": "#F4F7F2",
+        "texto": "#0F1A12",
+        "texto-2": "#5F6E63",
+        "primaria": "#168A14",
+        "sobre-primaria": "#FFFFFF",
+        "primaria-suave": "#E3F3DC",
+        "sobre-primaria-suave": "#146C12",
+        "esqueleto": "#E4EBE1",
+        "trilho": "#E2E9DF",
+        "contorno": "#E1E7DE",
+        "neutro-tonal": "#EBF0E8",
+        "interruptor-off": "#C9D2C6",
+        "cabecalho-inicio": "#7CC51E",
+        "cabecalho-fim": "#00930F",
+        "sobre-cabecalho": "#FFFFFF",
+        "cabecalho-chip-tonal": "rgb(255 255 255 / .16)",
+        "cabecalho-chip-borda": "rgb(255 255 255 / .35)",
+        "cabecalho-chip-fundo": "#FFFFFF",
+        "cabecalho-chip-texto": "#146C12",
+        "icone-inicio": "#7CC51E",
+        "icone-fim": "#00930F",
+        "sombra-superficie": "0 4px 8px #0D330D14"
+      },
+      "escuro": {
+        "fundo": "#0B110D",
+        "superficie": "#151E18",
+        "superficie-2": "#1B251E",
+        "texto": "#E7EFE8",
+        "texto-2": "#93A396",
+        "primaria": "#5BCB2E",
+        "sobre-primaria": "#06210A",
+        "primaria-suave": "#1C3A1D",
+        "sobre-primaria-suave": "#8EE06A",
+        "esqueleto": "#212B24",
+        "trilho": "#26332A",
+        "contorno": "#26302A",
+        "neutro-tonal": "#243028",
+        "interruptor-off": "#3A463D",
+        "cabecalho-inicio": "#3F7F12",
+        "cabecalho-fim": "#05570E",
+        "sobre-cabecalho": "#FFFFFF",
+        "cabecalho-chip-tonal": "rgb(255 255 255 / .16)",
+        "cabecalho-chip-borda": "rgb(255 255 255 / .35)",
+        "cabecalho-chip-fundo": "#FFFFFF",
+        "cabecalho-chip-texto": "#146C12",
+        "icone-inicio": "#3F7F12",
+        "icone-fim": "#05570E",
+        "bolinha-ligada": "#06210A"
+      }
+    },
+    "cabecalho": "expressivo",
+    "cobrinha": {
+      "posicao": "atravessa",
+      "intensidade": "media",
+      "escala": "media"
+    },
+    "neutros": "tingidos",
+    "raio": "suave",
+    "densidade": "padrao",
+    "superficie": "elevada",
+    "fonte": "Plus Jakarta Sans",
+    "iconeApp": "casa",
+    "temaPadrao": "sistema",
+    "movimento": {
+      "perfil": "equilibrado",
+      "duracao": 1,
+      "intensidade": 1,
+      "amplitudeOnda": 1,
+      "curva": "perfil",
+      "escolhas": {
+        "progresso": [
+          "corrente"
+        ],
+        "indet": [
+          "continua"
+        ],
+        "esqueleto": [
+          "pulso"
+        ],
+        "abertura": [
+          "desenha"
+        ],
+        "sucesso": [
+          "anel"
+        ],
+        "circular": [
+          "anel"
+        ],
+        "audio": [
+          "corre"
+        ],
+        "cabecalho": [
+          "deriva"
+        ],
+        "botao": [
+          "camada"
+        ],
+        "foco": [
+          "anel"
+        ],
+        "interruptor": [
+          "gota"
+        ],
+        "marcar": [
+          "desenha"
+        ],
+        "abas": [
+          "desliza"
+        ],
+        "navegacao": [
+          "cresce"
+        ],
+        "selecao": [
+          "esmaece"
+        ],
+        "dialogo": [
+          "escala"
+        ],
+        "menu": [
+          "canto"
+        ],
+        "painel": [
+          "veu"
+        ],
+        "expansao": [
+          "altura"
+        ],
+        "aviso": [
+          "sobe"
+        ],
+        "lista": [
+          "cascata"
+        ],
+        "tabela": [
+          "linhas"
+        ],
+        "linha": [
+          "desenha"
+        ],
+        "barras": [
+          "cresce"
+        ],
+        "pagina": [
+          "sobe"
+        ]
+      }
+    },
+    "visualizacao": {
+      "$schema": "geg-labs/viz@1",
+      "linguagem": "organico",
+      "tipografia": {
+        "numeros": "'Nunito',system-ui,sans-serif",
+        "rotulos": "'Nunito',system-ui,sans-serif",
+        "pesoNumeros": 800,
+        "algarismos": "tabular-nums"
+      },
+      "curva": "monotona",
+      "indicadores": "livro",
+      "marcas": {
+        "traco": 3,
+        "raioBarra": 6,
+        "larguraBarra": 0.5,
+        "grade": "pontos",
+        "pontos": "fim",
+        "rotulos": "legenda",
+        "area": true,
+        "tooltip": "bolha",
+        "moldura": "cartao",
+        "calendario": "faixa",
+        "calendarioLongo": "macio"
+      },
+      "paletas": {
+        "categorica": "terra",
+        "sequencial": "musgo",
+        "divergente": "verde-roxo"
+      },
+      "cores": {
+        "claro": {
+          "cat": [
+            "#54895F",
+            "#A46A4F",
+            "#91763B",
+            "#976892",
+            "#35869D",
+            "#A76565"
+          ],
+          "seq": [
+            "#DFF8D2",
+            "#A6E085",
+            "#82C05C",
+            "#629F3A",
+            "#477E1F",
+            "#315E0E",
+            "#1D3F00"
+          ],
+          "div": [
+            "#077836",
+            "#5AA26B",
+            "#9ECBA6",
+            "#EBEFF4",
+            "#C8B3E3",
+            "#9F7DC5",
+            "#7847A6"
+          ]
+        },
+        "escuro": {
+          "cat": [
+            "#87BE92",
+            "#DC9D81",
+            "#C7AA6E",
+            "#CD9BC8",
+            "#6CBBD3",
+            "#DF9898"
+          ],
+          "seq": [
+            "#213416",
+            "#295401",
+            "#3C740C",
+            "#56932C",
+            "#77B155",
+            "#9DCF81",
+            "#BEEFA4"
+          ],
+          "div": [
+            "#61CB7C",
+            "#519962",
+            "#3F6948",
+            "#36383C",
+            "#67537D",
+            "#9674BB",
+            "#C797FD"
+          ]
+        }
+      },
+      "movimento": {
+        "entrada": "cresce"
+      }
+    },
+    "dados": {
+      "tabela": {
+        "dens": "padrao",
+        "div": "linhas",
+        "cab": "discreto",
+        "mold": "contornada",
+        "hover": "destaca",
+        "ico": "icone"
+      },
+      "graficos": {
+        "traco": "media",
+        "cor": "primaria",
+        "curva": "suave",
+        "area": "suave",
+        "grade": "horizontal",
+        "pontos": "ultimo",
+        "series": "marca",
+        "barra": "arredondada",
+        "destaque": "atual",
+        "rotulos": "nao",
+        "rosca": "media",
+        "estilo": "padrao",
+        "coresSeries": {
+          "claro": [
+            "#168A14",
+            "#78BB77",
+            "#B0D7AF",
+            "#D5EAD5"
+          ],
+          "escuro": [
+            "#5BCB2E",
+            "#3E8225",
+            "#2D591F",
+            "#223D1C"
+          ]
+        }
+      }
+    },
+    "refinamentos": {
+      "pesos": "atual",
+      "hierarquia": "atual",
+      "agrupamento": "cartao",
+      "redundancia": "atual",
+      "composicaoDesktop": "grade",
+      "cabecalhoDesktop": "alto",
+      "ondas": [
+        "download"
+      ]
+    }
+  },
+  "sobrio": {
+    "$schema": "geg-labs/produto@1",
+    "nome": "Meu app",
+    "glifo": "flask",
+    "marca": "#2563EB",
+    "sobrescrever": {
+      "claro": {},
+      "escuro": {}
+    },
+    "cabecalho": "tonal",
+    "cobrinha": {
+      "posicao": "canto",
+      "intensidade": "sutil",
+      "escala": "media"
+    },
+    "neutros": "fixos",
+    "raio": "equilibrado",
+    "densidade": "padrao",
+    "superficie": "contornada",
+    "fonte": "Plus Jakarta Sans",
+    "iconeApp": "casa",
+    "temaPadrao": "sistema",
+    "movimento": {
+      "perfil": "equilibrado",
+      "duracao": 1,
+      "intensidade": 1,
+      "amplitudeOnda": 1,
+      "curva": "perfil",
+      "escolhas": {
+        "progresso": [
+          "corrente"
+        ],
+        "indet": [
+          "continua"
+        ],
+        "esqueleto": [
+          "pulso"
+        ],
+        "abertura": [
+          "desenha"
+        ],
+        "sucesso": [
+          "anel"
+        ],
+        "circular": [
+          "anel"
+        ],
+        "audio": [
+          "corre"
+        ],
+        "cabecalho": [
+          "deriva"
+        ],
+        "botao": [
+          "camada"
+        ],
+        "foco": [
+          "anel"
+        ],
+        "interruptor": [
+          "gota"
+        ],
+        "marcar": [
+          "desenha"
+        ],
+        "abas": [
+          "desliza"
+        ],
+        "navegacao": [
+          "cresce"
+        ],
+        "selecao": [
+          "esmaece"
+        ],
+        "dialogo": [
+          "escala"
+        ],
+        "menu": [
+          "canto"
+        ],
+        "painel": [
+          "veu"
+        ],
+        "expansao": [
+          "altura"
+        ],
+        "aviso": [
+          "sobe"
+        ],
+        "lista": [
+          "cascata"
+        ],
+        "tabela": [
+          "linhas"
+        ],
+        "linha": [
+          "desenha"
+        ],
+        "barras": [
+          "cresce"
+        ],
+        "pagina": [
+          "sobe"
+        ]
+      }
+    },
+    "visualizacao": {
+      "$schema": "geg-labs/viz@1",
+      "linguagem": "organico",
+      "tipografia": {
+        "numeros": "'Nunito',system-ui,sans-serif",
+        "rotulos": "'Nunito',system-ui,sans-serif",
+        "pesoNumeros": 800,
+        "algarismos": "tabular-nums"
+      },
+      "curva": "monotona",
+      "indicadores": "livro",
+      "marcas": {
+        "traco": 3,
+        "raioBarra": 6,
+        "larguraBarra": 0.5,
+        "grade": "pontos",
+        "pontos": "fim",
+        "rotulos": "legenda",
+        "area": true,
+        "tooltip": "bolha",
+        "moldura": "cartao",
+        "calendario": "faixa",
+        "calendarioLongo": "macio"
+      },
+      "paletas": {
+        "categorica": "terra",
+        "sequencial": "musgo",
+        "divergente": "verde-roxo"
+      },
+      "cores": {
+        "claro": {
+          "cat": [
+            "#54895F",
+            "#A46A4F",
+            "#91763B",
+            "#976892",
+            "#35869D",
+            "#A76565"
+          ],
+          "seq": [
+            "#DFF8D2",
+            "#A6E085",
+            "#82C05C",
+            "#629F3A",
+            "#477E1F",
+            "#315E0E",
+            "#1D3F00"
+          ],
+          "div": [
+            "#077836",
+            "#5AA26B",
+            "#9ECBA6",
+            "#EBEFF4",
+            "#C8B3E3",
+            "#9F7DC5",
+            "#7847A6"
+          ]
+        },
+        "escuro": {
+          "cat": [
+            "#87BE92",
+            "#DC9D81",
+            "#C7AA6E",
+            "#CD9BC8",
+            "#6CBBD3",
+            "#DF9898"
+          ],
+          "seq": [
+            "#213416",
+            "#295401",
+            "#3C740C",
+            "#56932C",
+            "#77B155",
+            "#9DCF81",
+            "#BEEFA4"
+          ],
+          "div": [
+            "#61CB7C",
+            "#519962",
+            "#3F6948",
+            "#36383C",
+            "#67537D",
+            "#9674BB",
+            "#C797FD"
+          ]
+        }
+      },
+      "movimento": {
+        "entrada": "cresce"
+      }
+    },
+    "dados": {
+      "tabela": {
+        "dens": "padrao",
+        "div": "linhas",
+        "cab": "discreto",
+        "mold": "contornada",
+        "hover": "destaca",
+        "ico": "icone"
+      },
+      "graficos": {
+        "traco": "media",
+        "cor": "primaria",
+        "curva": "suave",
+        "area": "suave",
+        "grade": "horizontal",
+        "pontos": "ultimo",
+        "series": "marca",
+        "barra": "arredondada",
+        "destaque": "atual",
+        "rotulos": "nao",
+        "rosca": "media",
+        "estilo": "padrao",
+        "coresSeries": {
+          "claro": [
+            "#2563EB",
+            "#81A5F3",
+            "#B5CAF8",
+            "#D8E3FB"
+          ],
+          "escuro": [
+            "#84ADFD",
+            "#566E9D",
+            "#3B4A67",
+            "#2A3242"
+          ]
+        }
+      }
+    },
+    "refinamentos": {
+      "pesos": "atual",
+      "hierarquia": "atual",
+      "agrupamento": "cartao",
+      "redundancia": "atual",
+      "composicaoDesktop": "grade",
+      "cabecalhoDesktop": "alto",
+      "ondas": [
+        "download"
+      ]
+    }
+  }
+}

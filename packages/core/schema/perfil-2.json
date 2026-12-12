@@ -1,0 +1,992 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geg-labs/perfil-2.json",
+  "title": "Perfil de produto GEG Labs (v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "versao": {
+      "const": 2
+    },
+    "nome": {
+      "description": "Nome do produto.",
+      "type": "string",
+      "maxLength": 40
+    },
+    "marca": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primaria": {
+          "description": "Cor da marca (#RRGGBB). Gera os temas claro e escuro.",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "sobrescrever": {
+          "description": "Troca papéis de cor específicos por tema.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "claro": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fundo": {
+                  "type": "string"
+                },
+                "superficie": {
+                  "type": "string"
+                },
+                "superficie-2": {
+                  "type": "string"
+                },
+                "texto": {
+                  "type": "string"
+                },
+                "texto-2": {
+                  "type": "string"
+                },
+                "contorno": {
+                  "type": "string"
+                },
+                "contorno-forte": {
+                  "type": "string"
+                },
+                "borda-controle": {
+                  "type": "string"
+                },
+                "neutro-tonal": {
+                  "type": "string"
+                },
+                "esqueleto": {
+                  "type": "string"
+                },
+                "trilho": {
+                  "type": "string"
+                },
+                "interruptor-off": {
+                  "type": "string"
+                },
+                "primaria": {
+                  "type": "string"
+                },
+                "primaria-hover": {
+                  "type": "string"
+                },
+                "primaria-pressionada": {
+                  "type": "string"
+                },
+                "sobre-primaria": {
+                  "type": "string"
+                },
+                "primaria-suave": {
+                  "type": "string"
+                },
+                "sobre-primaria-suave": {
+                  "type": "string"
+                },
+                "primaria-sutil": {
+                  "type": "string"
+                },
+                "primaria-texto": {
+                  "type": "string"
+                },
+                "foco": {
+                  "type": "string"
+                },
+                "bolinha-ligada": {
+                  "type": "string"
+                },
+                "cabecalho-inicio": {
+                  "type": "string"
+                },
+                "cabecalho-fim": {
+                  "type": "string"
+                },
+                "sobre-cabecalho": {
+                  "type": "string"
+                },
+                "cabecalho-chip-tonal": {
+                  "type": "string"
+                },
+                "cabecalho-chip-borda": {
+                  "type": "string"
+                },
+                "cabecalho-chip-fundo": {
+                  "type": "string"
+                },
+                "cabecalho-chip-texto": {
+                  "type": "string"
+                },
+                "icone-inicio": {
+                  "type": "string"
+                },
+                "icone-fim": {
+                  "type": "string"
+                },
+                "sucesso": {
+                  "type": "string"
+                },
+                "sucesso-suave": {
+                  "type": "string"
+                },
+                "sobre-sucesso-suave": {
+                  "type": "string"
+                },
+                "aviso": {
+                  "type": "string"
+                },
+                "aviso-suave": {
+                  "type": "string"
+                },
+                "sobre-aviso-suave": {
+                  "type": "string"
+                },
+                "erro": {
+                  "type": "string"
+                },
+                "erro-suave": {
+                  "type": "string"
+                },
+                "sobre-erro": {
+                  "type": "string"
+                },
+                "sobre-erro-suave": {
+                  "type": "string"
+                },
+                "info": {
+                  "type": "string"
+                },
+                "info-suave": {
+                  "type": "string"
+                },
+                "sobre-info-suave": {
+                  "type": "string"
+                },
+                "sombra-superficie": {
+                  "type": "string"
+                },
+                "borda-superficie": {
+                  "type": "string"
+                },
+                "sombra-menu": {
+                  "type": "string"
+                },
+                "veu": {
+                  "type": "string"
+                }
+              }
+            },
+            "escuro": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fundo": {
+                  "type": "string"
+                },
+                "superficie": {
+                  "type": "string"
+                },
+                "superficie-2": {
+                  "type": "string"
+                },
+                "texto": {
+                  "type": "string"
+                },
+                "texto-2": {
+                  "type": "string"
+                },
+                "contorno": {
+                  "type": "string"
+                },
+                "contorno-forte": {
+                  "type": "string"
+                },
+                "borda-controle": {
+                  "type": "string"
+                },
+                "neutro-tonal": {
+                  "type": "string"
+                },
+                "esqueleto": {
+                  "type": "string"
+                },
+                "trilho": {
+                  "type": "string"
+                },
+                "interruptor-off": {
+                  "type": "string"
+                },
+                "primaria": {
+                  "type": "string"
+                },
+                "primaria-hover": {
+                  "type": "string"
+                },
+                "primaria-pressionada": {
+                  "type": "string"
+                },
+                "sobre-primaria": {
+                  "type": "string"
+                },
+                "primaria-suave": {
+                  "type": "string"
+                },
+                "sobre-primaria-suave": {
+                  "type": "string"
+                },
+                "primaria-sutil": {
+                  "type": "string"
+                },
+                "primaria-texto": {
+                  "type": "string"
+                },
+                "foco": {
+                  "type": "string"
+                },
+                "bolinha-ligada": {
+                  "type": "string"
+                },
+                "cabecalho-inicio": {
+                  "type": "string"
+                },
+                "cabecalho-fim": {
+                  "type": "string"
+                },
+                "sobre-cabecalho": {
+                  "type": "string"
+                },
+                "cabecalho-chip-tonal": {
+                  "type": "string"
+                },
+                "cabecalho-chip-borda": {
+                  "type": "string"
+                },
+                "cabecalho-chip-fundo": {
+                  "type": "string"
+                },
+                "cabecalho-chip-texto": {
+                  "type": "string"
+                },
+                "icone-inicio": {
+                  "type": "string"
+                },
+                "icone-fim": {
+                  "type": "string"
+                },
+                "sucesso": {
+                  "type": "string"
+                },
+                "sucesso-suave": {
+                  "type": "string"
+                },
+                "sobre-sucesso-suave": {
+                  "type": "string"
+                },
+                "aviso": {
+                  "type": "string"
+                },
+                "aviso-suave": {
+                  "type": "string"
+                },
+                "sobre-aviso-suave": {
+                  "type": "string"
+                },
+                "erro": {
+                  "type": "string"
+                },
+                "erro-suave": {
+                  "type": "string"
+                },
+                "sobre-erro": {
+                  "type": "string"
+                },
+                "sobre-erro-suave": {
+                  "type": "string"
+                },
+                "info": {
+                  "type": "string"
+                },
+                "info-suave": {
+                  "type": "string"
+                },
+                "sobre-info-suave": {
+                  "type": "string"
+                },
+                "sombra-superficie": {
+                  "type": "string"
+                },
+                "borda-superficie": {
+                  "type": "string"
+                },
+                "sombra-menu": {
+                  "type": "string"
+                },
+                "veu": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "neutros": {
+      "description": "Neutros tingidos pela marca ou cinzas fixos.",
+      "enum": [
+        "tingidos",
+        "fixos"
+      ]
+    },
+    "tipografia": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "texto": {
+          "enum": [
+            "jakarta",
+            "inter",
+            "nunito",
+            "sistema"
+          ]
+        },
+        "numeros": {
+          "enum": [
+            "igual",
+            "mono",
+            "serifa",
+            "archivo"
+          ]
+        },
+        "pesos": {
+          "enum": [
+            "atual",
+            "leve",
+            "mais-leve"
+          ]
+        },
+        "hierarquia": {
+          "enum": [
+            "atual",
+            "secoes",
+            "ampla"
+          ]
+        }
+      }
+    },
+    "cabecalho": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "estilo": {
+          "enum": [
+            "expressivo",
+            "tonal",
+            "neutro"
+          ]
+        },
+        "desktop": {
+          "enum": [
+            "alto",
+            "faixa",
+            "resumo"
+          ]
+        }
+      }
+    },
+    "cobrinha": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "posicao": {
+          "enum": [
+            "atravessa",
+            "canto",
+            "base",
+            "linha",
+            "nenhuma"
+          ]
+        },
+        "intensidade": {
+          "enum": [
+            "sutil",
+            "media",
+            "forte"
+          ]
+        },
+        "escala": {
+          "enum": [
+            "fina",
+            "media",
+            "larga"
+          ]
+        },
+        "usos": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "download",
+              "assenta",
+              "indet",
+              "anel",
+              "etapas",
+              "audio",
+              "cabecalho",
+              "botao",
+              "divisor",
+              "conquista"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "forma": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "raio": {
+          "enum": [
+            "reto",
+            "equilibrado",
+            "suave"
+          ]
+        },
+        "densidade": {
+          "enum": [
+            "compacta",
+            "padrao",
+            "confortavel"
+          ]
+        },
+        "superficie": {
+          "enum": [
+            "contornada",
+            "elevada",
+            "plana"
+          ]
+        },
+        "agrupamento": {
+          "enum": [
+            "cartao",
+            "hibrido",
+            "lista"
+          ]
+        },
+        "redundancia": {
+          "enum": [
+            "atual",
+            "enxuto"
+          ]
+        },
+        "composicaoDesktop": {
+          "enum": [
+            "grade",
+            "detalhe",
+            "colunas"
+          ]
+        }
+      }
+    },
+    "movimento": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "perfil": {
+          "enum": [
+            "preciso",
+            "equilibrado",
+            "expressivo"
+          ]
+        },
+        "velocidade": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "intensidade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.6
+        },
+        "amplitude": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "curva": {
+          "enum": [
+            "perfil",
+            "padrao",
+            "desacelera",
+            "suave",
+            "linear",
+            "mola-leve",
+            "mola"
+          ]
+        },
+        "escolhas": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "progresso": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "corrente",
+                  "assenta",
+                  "ponta",
+                  "reta"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "indet": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "continua",
+                  "percorre",
+                  "respira",
+                  "barra"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "esqueleto": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "pulso",
+                  "brilho",
+                  "ondulado",
+                  "desenha"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "abertura": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "desenha",
+                  "desliza",
+                  "revela",
+                  "direta"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "sucesso": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "anel",
+                  "gota",
+                  "festa",
+                  "discreto"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "circular": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "anel",
+                  "spinner",
+                  "liso"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "audio": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "corre",
+                  "reage",
+                  "reta"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "cabecalho": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "deriva",
+                  "respira",
+                  "puxar",
+                  "brilho",
+                  "parado"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "pagina": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "sobe",
+                  "empurra",
+                  "eixo",
+                  "profundidade",
+                  "troca"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "botao": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "camada",
+                  "afunda",
+                  "mola",
+                  "onda"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "foco": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "anel",
+                  "linha",
+                  "onda",
+                  "rotulo"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "interruptor": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "desliza",
+                  "gota",
+                  "mola",
+                  "textura",
+                  "rastro"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "marcar": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "desenha",
+                  "salta",
+                  "aparece",
+                  "gota"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "abas": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "desliza",
+                  "estica",
+                  "esmaece",
+                  "onda"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "navegacao": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cresce",
+                  "desliza",
+                  "cor"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "selecao": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "esmaece",
+                  "toque",
+                  "marca"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "dialogo": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "escala",
+                  "sobe",
+                  "fade"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "menu": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "canto",
+                  "cascata",
+                  "fade"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "painel": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "veu",
+                  "empurra",
+                  "mola"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "expansao": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "altura",
+                  "cascata",
+                  "direta"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "aviso": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "sobe",
+                  "mola",
+                  "fade"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "lista": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cascata",
+                  "fade",
+                  "bloco"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "tabela": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "linhas",
+                  "destaque",
+                  "ordena",
+                  "direta"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "linha": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "desenha",
+                  "cobrinha",
+                  "cresce",
+                  "tecnico"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "barras": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "cresce",
+                  "onda",
+                  "fade"
+                ]
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "visualizacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "linguagem": {
+          "enum": [
+            "organico",
+            "editorial",
+            "tecnico",
+            "bloco"
+          ]
+        },
+        "paletas": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "categorica": {
+              "enum": [
+                "",
+                "tinta",
+                "atelie",
+                "sinal",
+                "terra"
+              ]
+            },
+            "sequencial": {
+              "enum": [
+                "",
+                "petroleo",
+                "musgo",
+                "ambar",
+                "violeta",
+                "aurora",
+                "grafite"
+              ]
+            },
+            "divergente": {
+              "enum": [
+                "",
+                "azul-laranja",
+                "petroleo-magenta",
+                "verde-roxo"
+              ]
+            }
+          }
+        },
+        "curva": {
+          "enum": [
+            "linear",
+            "monotona",
+            "degrau"
+          ]
+        },
+        "indicadores": {
+          "enum": [
+            "frase",
+            "livro",
+            "faixa",
+            "grande",
+            "tabela",
+            "cartoes"
+          ]
+        },
+        "calendario": {
+          "enum": [
+            "mes",
+            "faixa",
+            "macio",
+            "ponto",
+            "quadrado",
+            "bloco"
+          ]
+        },
+        "calendarioLongo": {
+          "enum": [
+            "macio",
+            "ponto",
+            "quadrado",
+            "bloco"
+          ]
+        }
+      }
+    },
+    "tabelas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "densidade": {
+          "enum": [
+            "herdar",
+            "compacta",
+            "padrao",
+            "confortavel"
+          ]
+        },
+        "divisorias": {
+          "enum": [
+            "linhas",
+            "zebra",
+            "nenhuma"
+          ]
+        },
+        "cabecalho": {
+          "enum": [
+            "discreto",
+            "destacado"
+          ]
+        },
+        "moldura": {
+          "enum": [
+            "contornada",
+            "plana"
+          ]
+        },
+        "destaqueLinha": {
+          "type": "boolean"
+        }
+      }
+    },
+    "tema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "padrao": {
+          "enum": [
+            "sistema",
+            "claro",
+            "escuro"
+          ]
+        }
+      }
+    },
+    "icone": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "glifo": {
+          "enum": [
+            "flask",
+            "box",
+            "music",
+            "check",
+            "ruler",
+            "chart",
+            "book",
+            "leaf",
+            "heart",
+            "globe",
+            "timer",
+            "star"
+          ]
+        },
+        "forma": {
+          "enum": [
+            "casa",
+            "plano"
+          ]
+        }
+      }
+    }
+  }
+}

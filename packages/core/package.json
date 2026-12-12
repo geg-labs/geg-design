@@ -1,0 +1,27 @@
+{
+  "name": "@geg-labs/core",
+  "version": "1.0.0",
+  "description": "GEG Labs Design System: tokens, temas, perfil de produto, movimento, cobrinha, ícones e núcleo de visualização. Sem framework.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "https://github.com/geg-labs/geg-design", "directory": "packages/core" },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./experimental": { "types": "./dist/experimental.d.ts", "import": "./dist/experimental.js", "require": "./dist/experimental.cjs" },
+    "./schema/perfil-2.json": "./schema/perfil-2.json",
+    "./package.json": "./package.json"
+  },
+  "bin": { "geg-ds": "./dist/cli.js" },
+  "files": ["dist", "schema", "README.md"],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gerar": "node dist/cli.js gerar-repo"
+  },
+  "devDependencies": { "@types/node": "^22.0.0" }
+}

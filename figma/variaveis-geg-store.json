@@ -1,0 +1,1039 @@
+{
+  "perfil": "GEG Store",
+  "colecoes": [
+    {
+      "nome": "GEG · Claro",
+      "variaveis": [
+        {
+          "nome": "cor/fundo",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.949,
+            "g": 0.9647,
+            "b": 0.9373,
+            "a": 1
+          },
+          "hex": "#F2F6EF"
+        },
+        {
+          "nome": "cor/superficie",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/superficie-2",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9569,
+            "g": 0.9686,
+            "b": 0.949,
+            "a": 1
+          },
+          "hex": "#F4F7F2"
+        },
+        {
+          "nome": "cor/texto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0588,
+            "g": 0.102,
+            "b": 0.0706,
+            "a": 1
+          },
+          "hex": "#0F1A12"
+        },
+        {
+          "nome": "cor/texto-2",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.3725,
+            "g": 0.4314,
+            "b": 0.3882,
+            "a": 1
+          },
+          "hex": "#5F6E63"
+        },
+        {
+          "nome": "cor/contorno",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.8824,
+            "g": 0.9059,
+            "b": 0.8706,
+            "a": 1
+          },
+          "hex": "#E1E7DE"
+        },
+        {
+          "nome": "cor/contorno-forte",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.7529,
+            "g": 0.7765,
+            "b": 0.749,
+            "a": 1
+          },
+          "hex": "#C0C6BF"
+        },
+        {
+          "nome": "cor/borda-controle",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.4588,
+            "g": 0.4902,
+            "b": 0.4549,
+            "a": 1
+          },
+          "hex": "#757D74"
+        },
+        {
+          "nome": "cor/neutro-tonal",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9216,
+            "g": 0.9412,
+            "b": 0.9098,
+            "a": 1
+          },
+          "hex": "#EBF0E8"
+        },
+        {
+          "nome": "cor/esqueleto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.8941,
+            "g": 0.9216,
+            "b": 0.8824,
+            "a": 1
+          },
+          "hex": "#E4EBE1"
+        },
+        {
+          "nome": "cor/trilho",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.8863,
+            "g": 0.9137,
+            "b": 0.8745,
+            "a": 1
+          },
+          "hex": "#E2E9DF"
+        },
+        {
+          "nome": "cor/interruptor-off",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.7882,
+            "g": 0.8235,
+            "b": 0.7765,
+            "a": 1
+          },
+          "hex": "#C9D2C6"
+        },
+        {
+          "nome": "cor/primaria",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0863,
+            "g": 0.5412,
+            "b": 0.0784,
+            "a": 1
+          },
+          "hex": "#168A14"
+        },
+        {
+          "nome": "cor/sobre-primaria",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/primaria-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.8902,
+            "g": 0.9529,
+            "b": 0.8627,
+            "a": 1
+          },
+          "hex": "#E3F3DC"
+        },
+        {
+          "nome": "cor/sobre-primaria-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0784,
+            "g": 0.4235,
+            "b": 0.0706,
+            "a": 1
+          },
+          "hex": "#146C12"
+        },
+        {
+          "nome": "cor/primaria-sutil",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9373,
+            "g": 0.9843,
+            "b": 0.9333,
+            "a": 1
+          },
+          "hex": "#EFFBEE"
+        },
+        {
+          "nome": "cor/bolinha-ligada",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/sucesso",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0627,
+            "g": 0.4706,
+            "b": 0.1373,
+            "a": 1
+          },
+          "hex": "#107823"
+        },
+        {
+          "nome": "cor/sucesso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9098,
+            "g": 0.9765,
+            "b": 0.9059,
+            "a": 1
+          },
+          "hex": "#E8F9E7"
+        },
+        {
+          "nome": "cor/sobre-sucesso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0275,
+            "g": 0.3686,
+            "b": 0.0941,
+            "a": 1
+          },
+          "hex": "#075E18"
+        },
+        {
+          "nome": "cor/aviso",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5373,
+            "g": 0.3412,
+            "b": 0.0392,
+            "a": 1
+          },
+          "hex": "#89570A"
+        },
+        {
+          "nome": "cor/aviso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 0.9451,
+            "b": 0.8863,
+            "a": 1
+          },
+          "hex": "#FFF1E2"
+        },
+        {
+          "nome": "cor/sobre-aviso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.4235,
+            "g": 0.2627,
+            "b": 0.0118,
+            "a": 1
+          },
+          "hex": "#6C4303"
+        },
+        {
+          "nome": "cor/info",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0157,
+            "g": 0.3961,
+            "b": 0.6863,
+            "a": 1
+          },
+          "hex": "#0465AF"
+        },
+        {
+          "nome": "cor/info-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9216,
+            "g": 0.9608,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#EBF5FF"
+        },
+        {
+          "nome": "cor/sobre-info-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0353,
+            "g": 0.3098,
+            "b": 0.5333,
+            "a": 1
+          },
+          "hex": "#094F88"
+        },
+        {
+          "nome": "cor/erro",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.7765,
+            "g": 0.1647,
+            "b": 0.1176,
+            "a": 1
+          },
+          "hex": "#C62A1E"
+        },
+        {
+          "nome": "cor/erro-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9922,
+            "g": 0.9255,
+            "b": 0.9176,
+            "a": 1
+          },
+          "hex": "#FDECEA"
+        },
+        {
+          "nome": "cor/sobre-erro",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/sobre-erro-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.702,
+            "g": 0.149,
+            "b": 0.1176,
+            "a": 1
+          },
+          "hex": "#B3261E"
+        },
+        {
+          "nome": "cor/cabecalho-inicio",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.4863,
+            "g": 0.7725,
+            "b": 0.1176,
+            "a": 1
+          },
+          "hex": "#7CC51E"
+        },
+        {
+          "nome": "cor/cabecalho-fim",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0,
+            "g": 0.5765,
+            "b": 0.0588,
+            "a": 1
+          },
+          "hex": "#00930F"
+        },
+        {
+          "nome": "cor/sobre-cabecalho",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/cabecalho-chip-fundo",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/cabecalho-chip-texto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0784,
+            "g": 0.4235,
+            "b": 0.0706,
+            "a": 1
+          },
+          "hex": "#146C12"
+        },
+        {
+          "nome": "cor/icone-inicio",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.4863,
+            "g": 0.7725,
+            "b": 0.1176,
+            "a": 1
+          },
+          "hex": "#7CC51E"
+        },
+        {
+          "nome": "cor/icone-fim",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0,
+            "g": 0.5765,
+            "b": 0.0588,
+            "a": 1
+          },
+          "hex": "#00930F"
+        },
+        {
+          "nome": "cor/primaria-hover",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0667,
+            "g": 0.4784,
+            "b": 0.0588,
+            "a": 1
+          },
+          "hex": "#117A0F"
+        },
+        {
+          "nome": "cor/primaria-pressionada",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0118,
+            "g": 0.3765,
+            "b": 0.0118,
+            "a": 1
+          },
+          "hex": "#036003"
+        },
+        {
+          "nome": "cor/primaria-texto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0863,
+            "g": 0.5412,
+            "b": 0.0784,
+            "a": 1
+          },
+          "hex": "#168A14"
+        },
+        {
+          "nome": "cor/foco",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0863,
+            "g": 0.5412,
+            "b": 0.0784,
+            "a": 1
+          },
+          "hex": "#168A14"
+        }
+      ]
+    },
+    {
+      "nome": "GEG · Escuro",
+      "variaveis": [
+        {
+          "nome": "cor/fundo",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0431,
+            "g": 0.0667,
+            "b": 0.051,
+            "a": 1
+          },
+          "hex": "#0B110D"
+        },
+        {
+          "nome": "cor/superficie",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0824,
+            "g": 0.1176,
+            "b": 0.0941,
+            "a": 1
+          },
+          "hex": "#151E18"
+        },
+        {
+          "nome": "cor/superficie-2",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.1059,
+            "g": 0.1451,
+            "b": 0.1176,
+            "a": 1
+          },
+          "hex": "#1B251E"
+        },
+        {
+          "nome": "cor/texto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9059,
+            "g": 0.9373,
+            "b": 0.9098,
+            "a": 1
+          },
+          "hex": "#E7EFE8"
+        },
+        {
+          "nome": "cor/texto-2",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5765,
+            "g": 0.6392,
+            "b": 0.5882,
+            "a": 1
+          },
+          "hex": "#93A396"
+        },
+        {
+          "nome": "cor/contorno",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.149,
+            "g": 0.1882,
+            "b": 0.1647,
+            "a": 1
+          },
+          "hex": "#26302A"
+        },
+        {
+          "nome": "cor/contorno-forte",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.2863,
+            "g": 0.3098,
+            "b": 0.2863,
+            "a": 1
+          },
+          "hex": "#494F49"
+        },
+        {
+          "nome": "cor/borda-controle",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5059,
+            "g": 0.5373,
+            "b": 0.502,
+            "a": 1
+          },
+          "hex": "#818980"
+        },
+        {
+          "nome": "cor/neutro-tonal",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.1412,
+            "g": 0.1882,
+            "b": 0.1569,
+            "a": 1
+          },
+          "hex": "#243028"
+        },
+        {
+          "nome": "cor/esqueleto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.1294,
+            "g": 0.1686,
+            "b": 0.1412,
+            "a": 1
+          },
+          "hex": "#212B24"
+        },
+        {
+          "nome": "cor/trilho",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.149,
+            "g": 0.2,
+            "b": 0.1647,
+            "a": 1
+          },
+          "hex": "#26332A"
+        },
+        {
+          "nome": "cor/interruptor-off",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.2275,
+            "g": 0.2745,
+            "b": 0.2392,
+            "a": 1
+          },
+          "hex": "#3A463D"
+        },
+        {
+          "nome": "cor/primaria",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.3569,
+            "g": 0.7961,
+            "b": 0.1804,
+            "a": 1
+          },
+          "hex": "#5BCB2E"
+        },
+        {
+          "nome": "cor/sobre-primaria",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0235,
+            "g": 0.1294,
+            "b": 0.0392,
+            "a": 1
+          },
+          "hex": "#06210A"
+        },
+        {
+          "nome": "cor/primaria-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.1098,
+            "g": 0.2275,
+            "b": 0.1137,
+            "a": 1
+          },
+          "hex": "#1C3A1D"
+        },
+        {
+          "nome": "cor/sobre-primaria-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5569,
+            "g": 0.8784,
+            "b": 0.4157,
+            "a": 1
+          },
+          "hex": "#8EE06A"
+        },
+        {
+          "nome": "cor/primaria-sutil",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0078,
+            "g": 0.2196,
+            "b": 0.0078,
+            "a": 1
+          },
+          "hex": "#023802"
+        },
+        {
+          "nome": "cor/primaria-texto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5765,
+            "g": 0.8667,
+            "b": 0.5529,
+            "a": 1
+          },
+          "hex": "#93DD8D"
+        },
+        {
+          "nome": "cor/bolinha-ligada",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0235,
+            "g": 0.1294,
+            "b": 0.0392,
+            "a": 1
+          },
+          "hex": "#06210A"
+        },
+        {
+          "nome": "cor/sucesso",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5451,
+            "g": 0.8235,
+            "b": 0.5529,
+            "a": 1
+          },
+          "hex": "#8BD28D"
+        },
+        {
+          "nome": "cor/sucesso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0941,
+            "g": 0.1843,
+            "b": 0.098,
+            "a": 1
+          },
+          "hex": "#182F19"
+        },
+        {
+          "nome": "cor/sobre-sucesso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.6863,
+            "g": 0.8941,
+            "b": 0.6902,
+            "a": 1
+          },
+          "hex": "#AFE4B0"
+        },
+        {
+          "nome": "cor/aviso",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9373,
+            "g": 0.6902,
+            "b": 0.3843,
+            "a": 1
+          },
+          "hex": "#EFB062"
+        },
+        {
+          "nome": "cor/aviso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.2196,
+            "g": 0.1412,
+            "b": 0.0353,
+            "a": 1
+          },
+          "hex": "#382409"
+        },
+        {
+          "nome": "cor/sobre-aviso-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.9843,
+            "g": 0.7922,
+            "b": 0.5765,
+            "a": 1
+          },
+          "hex": "#FBCA93"
+        },
+        {
+          "nome": "cor/info",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5451,
+            "g": 0.7647,
+            "b": 0.9922,
+            "a": 1
+          },
+          "hex": "#8BC3FD"
+        },
+        {
+          "nome": "cor/info-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0784,
+            "g": 0.1647,
+            "b": 0.2549,
+            "a": 1
+          },
+          "hex": "#142A41"
+        },
+        {
+          "nome": "cor/sobre-info-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.7098,
+            "g": 0.8471,
+            "b": 0.9961,
+            "a": 1
+          },
+          "hex": "#B5D8FE"
+        },
+        {
+          "nome": "cor/erro",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 0.4784,
+            "b": 0.4314,
+            "a": 1
+          },
+          "hex": "#FF7A6E"
+        },
+        {
+          "nome": "cor/erro-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.2275,
+            "g": 0.1098,
+            "b": 0.102,
+            "a": 1
+          },
+          "hex": "#3A1C1A"
+        },
+        {
+          "nome": "cor/sobre-erro",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.1647,
+            "g": 0.0353,
+            "b": 0.0235,
+            "a": 1
+          },
+          "hex": "#2A0906"
+        },
+        {
+          "nome": "cor/sobre-erro-suave",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 0.5412,
+            "b": 0.4941,
+            "a": 1
+          },
+          "hex": "#FF8A7E"
+        },
+        {
+          "nome": "cor/cabecalho-inicio",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.2471,
+            "g": 0.498,
+            "b": 0.0706,
+            "a": 1
+          },
+          "hex": "#3F7F12"
+        },
+        {
+          "nome": "cor/cabecalho-fim",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0196,
+            "g": 0.3412,
+            "b": 0.0549,
+            "a": 1
+          },
+          "hex": "#05570E"
+        },
+        {
+          "nome": "cor/sobre-cabecalho",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/cabecalho-chip-fundo",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "hex": "#FFFFFF"
+        },
+        {
+          "nome": "cor/cabecalho-chip-texto",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0784,
+            "g": 0.4235,
+            "b": 0.0706,
+            "a": 1
+          },
+          "hex": "#146C12"
+        },
+        {
+          "nome": "cor/icone-inicio",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.2471,
+            "g": 0.498,
+            "b": 0.0706,
+            "a": 1
+          },
+          "hex": "#3F7F12"
+        },
+        {
+          "nome": "cor/icone-fim",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.0196,
+            "g": 0.3412,
+            "b": 0.0549,
+            "a": 1
+          },
+          "hex": "#05570E"
+        },
+        {
+          "nome": "cor/primaria-hover",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.5765,
+            "g": 0.8667,
+            "b": 0.5529,
+            "a": 1
+          },
+          "hex": "#93DD8D"
+        },
+        {
+          "nome": "cor/primaria-pressionada",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.7333,
+            "g": 0.9255,
+            "b": 0.7137,
+            "a": 1
+          },
+          "hex": "#BBECB6"
+        },
+        {
+          "nome": "cor/foco",
+          "tipo": "COLOR",
+          "valor": {
+            "r": 0.3569,
+            "g": 0.7961,
+            "b": 0.1804,
+            "a": 1
+          },
+          "hex": "#5BCB2E"
+        }
+      ]
+    },
+    {
+      "nome": "GEG · Forma",
+      "variaveis": [
+        {
+          "nome": "raio/controle",
+          "tipo": "FLOAT",
+          "valor": 999
+        },
+        {
+          "nome": "raio/campo",
+          "tipo": "FLOAT",
+          "valor": 14
+        },
+        {
+          "nome": "raio/cartao",
+          "tipo": "FLOAT",
+          "valor": 20
+        },
+        {
+          "nome": "raio/chip",
+          "tipo": "FLOAT",
+          "valor": 999
+        },
+        {
+          "nome": "raio/etiqueta",
+          "tipo": "FLOAT",
+          "valor": 999
+        },
+        {
+          "nome": "densidade/controle",
+          "tipo": "FLOAT",
+          "valor": 40
+        },
+        {
+          "nome": "densidade/margem",
+          "tipo": "FLOAT",
+          "valor": 16
+        },
+        {
+          "nome": "densidade/vao",
+          "tipo": "FLOAT",
+          "valor": 10
+        },
+        {
+          "nome": "densidade/linha",
+          "tipo": "FLOAT",
+          "valor": 56
+        },
+        {
+          "nome": "densidade/linhaTabela",
+          "tipo": "FLOAT",
+          "valor": 40
+        },
+        {
+          "nome": "densidade/fonte",
+          "tipo": "FLOAT",
+          "valor": 14
+        },
+        {
+          "nome": "densidade/alvoToque",
+          "tipo": "FLOAT",
+          "valor": 44
+        },
+        {
+          "nome": "peso/titulo",
+          "tipo": "FLOAT",
+          "valor": 800
+        },
+        {
+          "nome": "peso/item",
+          "tipo": "FLOAT",
+          "valor": 700
+        },
+        {
+          "nome": "peso/botao",
+          "tipo": "FLOAT",
+          "valor": 700
+        },
+        {
+          "nome": "peso/secao",
+          "tipo": "FLOAT",
+          "valor": 700
+        },
+        {
+          "nome": "peso/meta",
+          "tipo": "FLOAT",
+          "valor": 500
+        },
+        {
+          "nome": "peso/navegacao",
+          "tipo": "FLOAT",
+          "valor": 600
+        },
+        {
+          "nome": "peso/corpo",
+          "tipo": "FLOAT",
+          "valor": 500
+        }
+      ]
+    }
+  ]
+}
