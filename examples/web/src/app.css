@@ -1,0 +1,9 @@
+/* Só layout do app. Cor, raio, espaço e tipo vêm das variáveis --geg-*. */
+body { margin: 0; }
+.ex-grade { display: grid; gap: var(--geg-vao); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.ex-form { display: grid; gap: var(--geg-vao); max-width: 480px; }
+.ex-metronomo { display: flex; align-items: center; gap: 16px; }
+.ex-metronomo__bpm { font: 700 2rem/1 var(--geg-fonte-numeros); font-variant-numeric: tabular-nums; color: var(--geg-texto); }
+.ex-metronomo__batidas { display: flex; gap: 6px; }
+.ex-metronomo__batidas i { width: 10px; height: 10px; border-radius: 50%; background: var(--geg-contorno); }
+.ex-metronomo__batidas i[data-ativa] { background: var(--geg-primaria); }

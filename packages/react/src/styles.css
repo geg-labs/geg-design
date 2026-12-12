@@ -175,6 +175,7 @@
 
 /* conteúdo */
 .geg-conteudo{position:relative;padding:0 var(--geg-margem) var(--geg-margem);width:100%;max-width:1180px}
+.geg-conteudo>:first-child:not(.geg-titulo-secao){margin-top:var(--geg-margem)}
 @container geg-tela (min-width:1024px){.geg-conteudo{padding:0 28px 28px}.geg-cabecalho{padding-left:28px;padding-right:28px}}
 .geg-titulo-secao{display:flex;justify-content:space-between;align-items:center;font-weight:var(--geg-peso-secao);font-size:var(--geg-tam-secao);color:var(--geg-tam-secaoCor,var(--geg-texto-2));margin:var(--geg-tam-secaoAntes) 2px 6px;min-height:26px}
 .geg-titulo-secao h2{font:inherit;margin:0}
