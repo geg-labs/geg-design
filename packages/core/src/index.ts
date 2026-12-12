@@ -11,6 +11,7 @@ export { PERFIL_PADRAO, completarPerfil, URL_SCHEMA } from './perfil/padrao';
 export { PRESETS, SOBRESCRITAS_GEG_STORE } from './perfil/presets';
 export { validarPerfil, type ErroPerfil, type ResultadoValidacao } from './perfil/validar';
 export { migrarPerfil } from './perfil/migrar';
+export { IMPLEMENTACAO, avisosDeImplementacao, type EstadoCampo } from './perfil/implementacao';
 export { jsonSchemaPerfil, ESQUEMA_PERFIL } from './perfil/esquema';
 export * from './movimento';
 export * from './cobrinha';

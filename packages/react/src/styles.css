@@ -245,6 +245,9 @@ button.geg-item:hover,a.geg-item:hover{background:color-mix(in srgb,var(--geg-te
 .geg-tabela tr[aria-selected=true] td{background:var(--geg-primaria-sutil)}
 .geg-tabela .geg-num{text-align:right;font-family:var(--geg-fonte-numeros)}
 .geg-tabela .geg-caixa{width:18px;height:18px}
+.geg-tabela-caixa--plana{background:transparent;border:0;box-shadow:none;border-radius:0}
+.geg-tabela[data-cabecalho=destacado] th{background:var(--geg-primaria-sutil);color:var(--geg-texto)}
+.geg-tabela[data-destaque=nao] tbody tr:hover td{background:none}
 .geg-tabela[data-divisorias=nenhuma] td,.geg-tabela[data-divisorias=nenhuma] th{border-bottom:0}
 .geg-tabela[data-divisorias=zebra] tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--geg-texto) 3%,transparent)}
 

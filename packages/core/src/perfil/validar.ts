@@ -1,6 +1,7 @@
 import { ehHex } from '../cor/oklch';
 import { ESQUEMA_PERFIL, type No } from './esquema';
 import type { Perfil } from './tipos';
+import { avisosDeImplementacao } from './implementacao';
 import { migrarPerfil } from './migrar';
 
 export interface ErroPerfil { caminho: string; mensagem: string }
@@ -53,5 +54,6 @@ export function validarPerfil(entrada: unknown): ResultadoValidacao {
   }
   const perfil = (checar(ESQUEMA_PERFIL, v, '', erros, avisos) ?? {}) as Perfil;
   perfil.versao = 2;
+  avisos.push(...avisosDeImplementacao(perfil));
   return { ok: erros.length === 0, erros, avisos, perfil };
 }

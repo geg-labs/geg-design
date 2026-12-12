@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { DENSIDADES } from '@geg-labs/core';
 import { Icone } from './identidade';
+import { useGeg } from '../provedor';
 import { cx } from '../util';
 
 export interface Coluna<T> { chave: string; titulo: string; numerica?: boolean; ordenavel?: boolean; render?: (linha: T) => ReactNode; ocultarCompacto?: boolean }
@@ -14,12 +16,14 @@ export interface TabelaProps<T> {
 }
 /** Tabela de dados. Ordenação e seleção são controladas por quem usa. */
 export function Tabela<T>({ colunas, linhas, chave, rotulo, ordem, aoOrdenar, selecionadas, aoSelecionar, divisorias, className }: TabelaProps<T>) {
+  const { temas } = useGeg(); const tp = temas.perfil.tabelas;
+  const div = divisorias ?? tp.divisorias, linhaH = tp.densidade && tp.densidade !== 'herdar' ? DENSIDADES[tp.densidade].linhaTabela : undefined;
   const sel = selecionadas, todas = !!sel && linhas.length > 0 && linhas.every((l) => sel.has(chave(l)));
   const alguma = !!sel && !todas && linhas.some((l) => sel.has(chave(l)));
   const alternar = (k: string) => { if (!sel) return; const n = new Set(sel); n.has(k) ? n.delete(k) : n.add(k); aoSelecionar?.(n); };
   return (
-    <div className={cx('geg-tabela-caixa', className)} role="region" aria-label={rotulo} tabIndex={0}>
-      <table className="geg-tabela" data-divisorias={divisorias}>
+    <div className={cx('geg-tabela-caixa', tp.moldura === 'plana' && 'geg-tabela-caixa--plana', className)} role="region" aria-label={rotulo} tabIndex={0}>
+      <table className="geg-tabela" data-divisorias={div} data-cabecalho={tp.cabecalho} data-destaque={tp.destaqueLinha === false ? 'nao' : undefined} style={linhaH ? { ['--geg-linha-tabela' as string]: `${linhaH}px` } : undefined}>
         <thead><tr>
           {sel && <th scope="col" style={{ width: 40 }}><input type="checkbox" className="geg-caixa" aria-label="Selecionar todas" checked={todas}
             ref={(el) => { if (el) el.indeterminate = alguma; }} onChange={() => aoSelecionar?.(todas ? new Set() : new Set(linhas.map(chave)))} /></th>}
