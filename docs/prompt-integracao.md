@@ -35,7 +35,7 @@ Não faça:
 - Não use hex soltos, fontes ou espaçamentos fora do tema.
 - Não use nada de `/experimental` sem eu pedir.
 - Não monte painel com KPIs, grade de cards ou cabeçalho com gradiente por padrão; só se a direção combinada pedir.
-- Não mude o design system. Se faltar algo genérico, anote numa lista "pedidos ao design system" e siga com uma composição local.
+- Não mude o design system nem copie código dele. Se faltar algo, ou algo não funcionar, siga com uma composição local e abra uma issue em https://github.com/geg-labs/geg-design/issues/new/choose (modelos "Pedido" e "Problema"), dizendo o app, a versão e o contorno usado.
 
-Ao terminar, me mande: telas migradas, componentes locais criados, pedidos ao design system, avisos do `geg-ds check`, e o que não deu para verificar (ex.: aparelho real).
+Ao terminar, me mande: telas migradas, componentes locais criados, links das issues abertas, avisos do `geg-ds check`, e o que não deu para verificar (ex.: aparelho real).
 ```

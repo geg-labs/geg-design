@@ -1,0 +1,23 @@
+name: Problema
+description: Algo da biblioteca não funciona ou está diferente da documentação.
+title: "[problema] "
+labels: [problema]
+body:
+  - type: input
+    id: app
+    attributes: { label: App e plataforma, description: "Ex.: Compasso, Expo SDK 58, Android." }
+    validations: { required: true }
+  - type: input
+    id: versao
+    attributes: { label: Versão do design system, placeholder: "1.0.0" }
+    validations: { required: true }
+  - type: textarea
+    id: oque
+    attributes: { label: O que acontece e o que era esperado, description: "Com captura se for visual. Diga o componente e as props." }
+    validations: { required: true }
+  - type: textarea
+    id: perfil
+    attributes: { label: Perfil, description: "O geg.perfil.json (ou o trecho relevante).", render: json }
+  - type: textarea
+    id: check
+    attributes: { label: Saída do `npx geg-ds check`, render: text }

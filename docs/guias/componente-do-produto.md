@@ -34,5 +34,5 @@ export function Metronomo() {
 Completo em [examples/web/src/Metronomo.tsx](../../examples/web/src/Metronomo.tsx).
 
 ## Quando vira do design system
-Quando um segundo app precisa da mesma peça. Aí ela vai para o repositório do design system: entrada no `CATALOGO`,
+Quando um segundo app precisa da mesma peça: abra uma issue "Pedido" no repositório do design system. Ela entra lá com entrada no `CATALOGO`,
 versões web e native, testes e exemplo no playground.

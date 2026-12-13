@@ -71,6 +71,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: [verificar, visual]
     runs-on: ubuntu-latest
+    # Só publica se o GitHub Pages estiver ativado (Settings → Pages → Source: GitHub Actions); senão, não marca a main como quebrada.
+    continue-on-error: true
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:

@@ -33,6 +33,7 @@ Biblioteca de UI dos apps geg-labs para **React (web)** e **React Native / Expo*
 7. **Experimental só de `/experimental`** e só se o perfil pedir. Não promova nada para estável no app.
 8. **Fontes**: carregue as de `fontesNecessarias(perfil)` (web: `@geg-labs/fonts/<chave>.css`; Expo: `familiasNecessarias(tema)`).
 9. **Não edite** `docs/catalogo.md` nem `docs/referencia/perfil.md` à mão: rode `pnpm gerar`.
+10. **Faltou algo ou quebrou?** Contorne no app e abra uma issue aqui (modelos "Pedido" e "Problema"). Não edite a biblioteca nem copie código dela para o app.
 
 ## Instalação (resumo)
 Pacotes em GitHub Releases (`.tgz`). Web: `core`, `react`, `fonts`. Expo: `core`, `native` + `react-native-svg`.

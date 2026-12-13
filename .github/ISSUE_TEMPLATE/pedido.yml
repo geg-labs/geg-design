@@ -1,0 +1,24 @@
+name: Pedido ao design system
+description: Falta um componente, uma prop, um valor de perfil ou um token.
+title: "[pedido] "
+labels: [pedido]
+body:
+  - type: input
+    id: app
+    attributes: { label: App, description: Qual app precisa e em qual plataforma (web / Expo). }
+    validations: { required: true }
+  - type: textarea
+    id: necessidade
+    attributes: { label: O que falta, description: "O que o app precisa fazer e por que a biblioteca não atende hoje." }
+    validations: { required: true }
+  - type: textarea
+    id: contorno
+    attributes: { label: Como está resolvido agora, description: "A composição local usada enquanto isso (componente em src/ui/, por exemplo)." }
+  - type: dropdown
+    id: generico
+    attributes:
+      label: Outros apps precisariam?
+      options: ["Sim, é genérico", "Talvez", "Não sei"]
+  - type: input
+    id: versao
+    attributes: { label: Versão, placeholder: "1.0.0" }

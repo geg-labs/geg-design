@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentação para agentes (leia antes)
+    url: https://github.com/geg-labs/geg-design/blob/main/AGENTS.md
+    about: Catálogo, guias e antipadrões.
