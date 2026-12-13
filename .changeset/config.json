@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [["@geg-labs/core", "@geg-labs/react", "@geg-labs/native", "@geg-labs/fonts"]],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@geg-labs/playground", "@geg-labs/exemplo-web", "@geg-labs/exemplo-expo"],
+  "privatePackages": { "version": false, "tag": false }
+}

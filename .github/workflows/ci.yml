@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Build, tipos e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      # Inclui: contraste dos presets, schema e docs gerados em dia, axe na galeria, paridade do catálogo web/native.
+      - run: pnpm test
+      - name: Arquivos gerados em dia
+        run: pnpm gerar && git diff --exit-code
+      - name: Exemplo web compila
+        run: pnpm --filter @geg-labs/exemplo-web build
+      - name: Exemplo Expo exporta (web)
+        run: pnpm --filter @geg-labs/exemplo-expo exportar-web
+        env: { EXPO_NO_TELEMETRY: '1', CI: '1' }
+      - name: Pacotes .tgz
+        run: pnpm pacotes
+      - uses: actions/upload-artifact@v4
+        with: { name: pacotes, path: pacotes/ }
+
+  visual:
+    name: Regressão visual e ponta a ponta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @geg-labs/playground exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: relatorio-playwright, path: apps/playground/playwright-report/ }
+
+  playground:
+    name: Playground (Pages)
+    if: github.ref == 'refs/heads/main'
+    needs: [verificar, visual]
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build && pnpm --filter @geg-labs/playground build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: apps/playground/dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

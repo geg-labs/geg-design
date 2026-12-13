@@ -1,0 +1,41 @@
+name: Release
+
+# Na main: com changesets pendentes, abre/atualiza o PR "Versão".
+# Sem pendentes e com uma versão ainda sem tag: cria a tag vX.Y.Z e o GitHub Release com os .tgz.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pull-requests: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verificar
+
+      - id: changesets
+        uses: changesets/action@v1
+        with:
+          version: pnpm versao
+          title: Versão
+          commit: 'versão: atualizar pacotes'
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+
+      - name: Publicar release
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          V=$(node -p "require('./packages/core/package.json').version")
+          if git rev-parse "v$V" >/dev/null 2>&1; then echo "v$V já publicada"; exit 0; fi
+          pnpm pacotes
+          node scripts/notas-release.mjs "$V" > notas.md
+          gh release create "v$V" pacotes/*.tgz pacotes/SHA256SUMS --title "v$V" --notes-file notas.md --target "$GITHUB_SHA"

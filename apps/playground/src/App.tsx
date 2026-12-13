@@ -33,7 +33,7 @@ export function App() {
             <Segmentado rotulo="Tema" opcoes={[{ valor: 'claro', rotulo: 'Claro' }, { valor: 'escuro', rotulo: 'Escuro' }]} valor={tema} aoMudar={(v) => setTema(v as 'claro')} />
           </div>
           {aba === 'saida' ? <Saidas perfil={perfil} /> : (
-            <div className="pg-moldura" style={{ maxWidth: aba === 'app' ? Number(largura) : undefined }}>
+            <div className="pg-moldura" style={{ maxWidth: ['app', 'comp', 'dados'].includes(aba) ? Number(largura) : undefined }}>
               <GegProvider perfil={perfil} tema={tema} className="pg-previa">
                 <NotificacoesProvider>
                   {aba === 'app' && <TelaApp nome={perfil.nome || 'Meu app'} />}

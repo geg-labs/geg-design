@@ -3,14 +3,20 @@
   "private": true,
   "description": "GEG Labs Design System",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "build": "pnpm -r --filter ./packages/** build",
-    "test": "pnpm -r --filter ./packages/** test",
+    "build": "pnpm -r --filter './packages/*' build",
+    "test": "pnpm -r --filter './packages/*' test",
     "typecheck": "pnpm -r typecheck",
     "gerar": "pnpm --filter @geg-labs/core gerar",
-    "playground": "pnpm --filter playground dev",
-    "verificar": "pnpm build && pnpm typecheck && pnpm test"
+    "playground": "pnpm --filter @geg-labs/playground dev",
+    "verificar": "pnpm build && pnpm typecheck && pnpm test",
+    "e2e": "pnpm --filter @geg-labs/playground build && pnpm --filter @geg-labs/playground e2e",
+    "pacotes": "node scripts/empacotar.mjs",
+    "changeset": "changeset",
+    "versao": "changeset version && pnpm install --lockfile-only"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
