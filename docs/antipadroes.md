@@ -2,6 +2,12 @@
 
 | Não faça | Faça |
 |---|---|
+| Copiar a tela de exemplo do playground ou de `examples/` como ponto de partida | Definir a composição pela finalidade ([direção de arte](guias/direcao-de-arte.md)) |
+| Painel com KPIs no topo em todo app, por reflexo | Painel só quando acompanhar vários indicadores é o objetivo da tela |
+| Grade de cards para qualquer coleção | Lista editorial, divisórias, mídia em grade, tabela: o que a coleção pedir |
+| Tudo dentro de `Cartao` | Agrupar com espaço, tipografia e `Grupo plano`; cartão para o bloco que precisa se destacar |
+| O mesmo `Cabecalho` com gradiente e chips em todas as telas | Cabeçalho de marca onde ele ajuda; foco, leitura e mídia podem não ter cabeçalho |
+| `Estrutura` com navegação num fluxo de tarefa única | Tela própria, sem navegação, com saída clara |
 | `<GegProvider perfil={PRESETS.sobrio}>` | `PRESETS.sobrio.perfil`. O objeto do preset tem `nome`/`descricao`/`perfil` |
 | Hex no código (`color: '#2563EB'`) | `var(--geg-primaria)` / `useTema().cores.primaria` |
 | `primaria` como cor de texto sobre superfície | `primaria-texto` |

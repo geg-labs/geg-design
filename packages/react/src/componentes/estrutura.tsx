@@ -36,11 +36,11 @@ export function TituloSecao({ titulo, acao, className, id }: TituloSecaoProps) {
   );
 }
 
-export interface GrupoProps { children?: ReactNode; rotulo?: string; className?: string }
+export interface GrupoProps { children?: ReactNode; rotulo?: string; className?: string; /** Sem superfície de cartão aqui, só divisórias (independe do perfil). */ plano?: boolean }
 /** Lista com divisórias. Cada filho vira um <li>. */
-export function Grupo({ children, rotulo, className }: GrupoProps) {
+export function Grupo({ children, rotulo, className, plano }: GrupoProps) {
   const filhos = Array.isArray(children) ? children.flat() : [children];
-  return <ul className={cx('geg-grupo', className)} aria-label={rotulo}>{filhos.filter((f) => f != null && f !== false).map((f, i) => <li key={(f as { key?: string }).key ?? i}>{f}</li>)}</ul>;
+  return <ul className={cx('geg-grupo', plano && 'geg-grupo--plano', className)} aria-label={rotulo}>{filhos.filter((f) => f != null && f !== false).map((f, i) => <li key={(f as { key?: string }).key ?? i}>{f}</li>)}</ul>;
 }
 
 export interface ItemProps { titulo: ReactNode; meta?: ReactNode; inicio?: ReactNode; fim?: ReactNode; aoPressionar?: () => void; href?: string; className?: string; children?: ReactNode }

@@ -2,6 +2,8 @@
 
 Migre aos poucos. A biblioteca convive com o CSS e os componentes antigos.
 
+Migrar é trocar o **vocabulário** (tokens e componentes), não a **composição**. Mantenha a estrutura de telas que o app já tem, a menos que redesenhá-la seja o objetivo; nesse caso, comece pela [direção de arte](direcao-de-arte.md).
+
 ## 1. Perfil a partir do que existe
 - Tem um JSON do playground antigo (`geg-labs/produto@1`)? `npx geg-ds init --de antigo.json` migra para v2.
 - Senão, use a cor principal do app: `npx geg-ds init --marca "#RRGGBB"`, e ajuste no playground até ficar parecido.

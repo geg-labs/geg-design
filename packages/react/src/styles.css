@@ -197,10 +197,10 @@ button.geg-item:hover,a.geg-item:hover{background:color-mix(in srgb,var(--geg-te
 .geg-item-texto{flex:1;min-width:0}
 .geg-item-texto b{display:block;font-weight:var(--geg-peso-item);font-size:var(--geg-tam-item);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .geg-item-texto span{display:flex;align-items:center;gap:4px;font-size:var(--geg-tam-meta);font-weight:var(--geg-peso-meta);color:var(--geg-texto-2);white-space:nowrap;overflow:hidden}
-.geg-app[data-agrupamento=lista] .geg-grupo,.geg-app[data-agrupamento=hibrido] .geg-grupo{background:transparent;border:0;box-shadow:none;border-radius:0}
-.geg-app[data-agrupamento=lista] .geg-grupo .geg-item,.geg-app[data-agrupamento=hibrido] .geg-grupo .geg-item{padding-left:2px;padding-right:2px}
+.geg-grupo--plano,.geg-app[data-agrupamento=lista] .geg-grupo,.geg-app[data-agrupamento=hibrido] .geg-grupo{background:transparent;border:0;box-shadow:none;border-radius:0}
+.geg-grupo--plano .geg-item,.geg-app[data-agrupamento=lista] .geg-grupo .geg-item,.geg-app[data-agrupamento=hibrido] .geg-grupo .geg-item{padding-left:2px;padding-right:2px}
 .geg-app[data-agrupamento=lista] .geg-cartao:not(.geg-cartao--destaque){background:transparent;border:0;box-shadow:none;border-radius:0;padding-inline:2px}
-.geg-app[data-agrupamento=lista] .geg-kpi{background:transparent;border:0;box-shadow:none;border-left:2px solid var(--geg-contorno);border-radius:0;padding:4px 14px}
+.geg-kpi--plano,.geg-app[data-agrupamento=lista] .geg-kpi{background:transparent;border:0;box-shadow:none;border-left:2px solid var(--geg-contorno);border-radius:0;padding:4px 14px}
 .geg-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--geg-vao)}
 .geg-kpi{padding:12px 14px}
 .geg-kpi b{display:block;font:var(--geg-peso-titulo) 22px/1.2 var(--geg-fonte-numeros);font-variant-numeric:tabular-nums;margin-top:2px}

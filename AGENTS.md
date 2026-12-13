@@ -13,15 +13,17 @@ Biblioteca de UI dos apps geg-labs para **React (web)** e **React Native / Expo*
 | Começar um app novo | [docs/guias/projeto-novo.md](docs/guias/projeto-novo.md) |
 | Migrar um app existente | [docs/guias/migrar-projeto.md](docs/guias/migrar-projeto.md) |
 | Expo / React Native | [docs/guias/expo.md](docs/guias/expo.md) |
+| Decidir a composição e a direção de arte | [docs/guias/direcao-de-arte.md](docs/guias/direcao-de-arte.md) (leia antes de montar telas) |
 | Montar uma tela | [docs/guias/compor-telas.md](docs/guias/compor-telas.md) e [docs/fundamentos/hierarquia.md](docs/fundamentos/hierarquia.md) |
 | Criar um componente do produto | [docs/guias/componente-do-produto.md](docs/guias/componente-do-produto.md) |
 | Gráficos e tabelas | [docs/fundamentos/dados.md](docs/fundamentos/dados.md) |
 | Campos do perfil | [docs/referencia/perfil.md](docs/referencia/perfil.md) (gerado) e [docs/guias/perfil.md](docs/guias/perfil.md) |
 | Atualizar a versão | [docs/guias/atualizar-versao.md](docs/guias/atualizar-versao.md) |
 | Saber o que não fazer | [docs/antipadroes.md](docs/antipadroes.md) |
-| Código pronto | [examples/web](examples/web) e [examples/expo](examples/expo) |
+| Ver a integração funcionando | [examples/web](examples/web) e [examples/expo](examples/expo) (mostram a instalação e os componentes, não um layout a copiar) |
 
 ## Regras que não mudam
+0. **O design system é vocabulário, não layout.** Não copie as telas do playground nem dos exemplos. Não faça painel, grade de cards ou cabeçalho com gradiente por reflexo: decida a composição pela finalidade do produto ([direção de arte](docs/guias/direcao-de-arte.md)).
 1. **Um `GegProvider` na raiz**, com o perfil do produto. Nunca passe `PRESETS.x`: use `PRESETS.x.perfil`.
 2. **Use os componentes da biblioteca** antes de criar qualquer um. Se faltar, componha com eles (guia de componente do produto).
 3. **Cor só por papel.** Web: `var(--geg-<papel>)`. Native: `useTema().cores['<papel>']`. Nunca hex no código do app.

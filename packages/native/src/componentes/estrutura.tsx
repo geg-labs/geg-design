@@ -46,10 +46,10 @@ function useSuperficie() {
   return { backgroundColor: c.superficie, borderRadius: tema.raio.cartao, borderWidth: s === 'contornada' ? 1 : 0, borderColor: c.contorno,
     ...(s === 'elevada' ? { elevation: 2, shadowColor: '#000', shadowOpacity: tema.modo === 'escuro' ? 0.4 : 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 2 } } : {}) };
 }
-export function Grupo({ children, style }: { children?: ReactNode; style?: Estilo }) {
+export function Grupo({ children, style, plano }: { children?: ReactNode; style?: Estilo; plano?: boolean }) {
   const { tema } = useGeg(); const sup = useSuperficie();
   const filhos = (Array.isArray(children) ? children.flat() : [children]).filter((f) => f != null && f !== false);
-  const cartao = tema.perfil.forma.agrupamento === 'cartao';
+  const cartao = !plano && tema.perfil.forma.agrupamento === 'cartao';
   return (
     <View accessibilityRole="list" style={[cartao ? sup : null, { overflow: 'hidden' }, style]}>
       {filhos.map((f, i) => <View key={i} style={i > 0 ? { borderTopWidth: 1, borderTopColor: tema.cores.contorno } : undefined}>{f as ReactNode}</View>)}
@@ -99,12 +99,12 @@ export function Avatar({ nome, foto, tamanho = 32 }: { nome: string; foto?: stri
     </View>
   );
 }
-export function Kpi({ rotulo, valor, delta, tendencia = 'neutra', serie }: { rotulo: string; valor: string; delta?: string; tendencia?: 'sobe' | 'desce' | 'neutra'; serie?: number[] }) {
+export function Kpi({ rotulo, valor, delta, tendencia = 'neutra', serie, plano }: { rotulo: string; valor: string; delta?: string; tendencia?: 'sobe' | 'desce' | 'neutra'; serie?: number[]; plano?: boolean }) {
   const { tema } = useGeg(); const c = tema.cores; const sup = useSuperficie();
   const seta = tendencia === 'sobe' ? '↑ ' : tendencia === 'desce' ? '↓ ' : '';
   const desc = `${rotulo}: ${valor}${delta ? `, ${tendencia === 'sobe' ? 'subiu' : tendencia === 'desce' ? 'caiu' : ''} ${delta}` : ''}`;
   return (
-    <View accessible accessibilityLabel={desc} style={[sup, { padding: 12, paddingHorizontal: 14, flex: 1, minWidth: 150 }]}>
+    <View accessible accessibilityLabel={desc} style={[plano ? { borderLeftWidth: 2, borderLeftColor: c.contorno, paddingVertical: 4 } : sup, { padding: 12, paddingHorizontal: 14, flex: 1, minWidth: 150 }, plano ? { paddingVertical: 4 } : null]}>
       <Texto peso="meta" tamanho={12.5} cor={c['texto-2']}>{rotulo}</Texto>
       <Texto peso="titulo" tamanho={22} numeros style={{ marginTop: 2 }}>{valor}</Texto>
       {delta && <Texto peso="item" tamanho={12} cor={tendencia === 'sobe' ? c.sucesso : tendencia === 'desce' ? c.erro : c['texto-2']}>{seta}{delta}</Texto>}

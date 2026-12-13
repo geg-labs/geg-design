@@ -125,3 +125,68 @@ export function Cores({ tema }: { tema: Tema }) {
     </div>
   );
 }
+
+/* ---------- Composições alternativas: demonstram o vocabulário, não são modelos de layout. ---------- */
+
+/** Foco: uma tarefa só. Sem cabeçalho de marca, sem navegação, sem cartões. */
+export function TelaFoco() {
+  const [bpm, setBpm] = useState(92), [tocando, setTocando] = useState(true);
+  return (
+    <div className="pg-c-foco">
+      <div className="geg-linha pg-c-foco__topo"><G.BotaoIcone icone="x" rotulo="Sair da sessão" /><span>Sessão de estudo</span><G.BotaoIcone icone="more" rotulo="Opções" /></div>
+      <div className="pg-c-foco__centro">
+        <span className="pg-c-sobre">Clair de lune · compassos 1–16</span>
+        <b className="pg-c-foco__tempo" aria-label="12 minutos e 40 segundos">12:40</b>
+        <G.ProgressoOnda valor={0.63} rotulo="Tempo da sessão" />
+        <p className="pg-c-foco__dica">Mão esquerda sozinha até o compasso 8. Depois, juntas a 70 bpm.</p>
+      </div>
+      <G.Deslizante rotulo="Andamento" valor={bpm} aoMudar={setBpm} min={40} max={160} formatar={(v) => `${v} bpm`} />
+      <div className="pg-c-foco__acoes"><G.Botao tamanho="grande" largo icone={tocando ? undefined : 'play'} aoPressionar={() => setTocando(!tocando)}>{tocando ? 'Pausar' : 'Continuar'}</G.Botao><G.Botao variante="fantasma" largo>Terminar e anotar</G.Botao></div>
+    </div>
+  );
+}
+
+const PECAS = [
+  { t: 'Clair de lune', c: 'Debussy', m: 312, e: 'Em curso' }, { t: 'Gymnopédie n.º 1', c: 'Satie', m: 248, e: 'Revisar' },
+  { t: 'Prelúdio em dó maior', c: 'Bach', m: 190, e: '' }, { t: 'Asa branca', c: 'Luiz Gonzaga', m: 122, e: '' }, { t: 'Noturno op. 9 n.º 2', c: 'Chopin', m: 0, e: 'Nova' },
+];
+/** Biblioteca: lista editorial com tipografia grande e divisórias. Sem cartões, sem gráfico de painel. */
+export function TelaBiblioteca() {
+  const [f, setF] = useState('todas'), [q, setQ] = useState('');
+  const lista = PECAS.filter((p) => (f === 'todas' || (f === 'curso' ? p.e : !p.m)) && p.t.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div className="pg-c-biblioteca">
+      <header><span className="pg-c-sobre">Repertório</span><h1>Peças</h1><p>{PECAS.length} peças · 14 horas de estudo</p></header>
+      <G.Campo rotulo="Buscar peça" rotuloOculto icone="search" valor={q} aoMudar={setQ} placeholder="Buscar peça ou compositor" />
+      <G.Segmentado rotulo="Filtro" opcoes={[{ valor: 'todas', rotulo: 'Todas' }, { valor: 'curso', rotulo: 'Em estudo' }, { valor: 'novas', rotulo: 'Novas' }]} valor={f} aoMudar={setF} />
+      <ol className="pg-c-biblioteca__lista">
+        {lista.map((p, i) => (
+          <li key={p.t}><button type="button">
+            <span className="pg-c-biblioteca__n">{String(i + 1).padStart(2, '0')}</span>
+            <span className="pg-c-biblioteca__txt"><b>{p.t}</b><span>{p.c}{p.m ? ` · ${Math.round(p.m / 60)} h` : ''}</span></span>
+            {p.e && <G.Etiqueta tom={p.e === 'Nova' ? 'info' : p.e === 'Revisar' ? 'aviso' : 'primaria'}>{p.e}</G.Etiqueta>}
+          </button></li>
+        ))}
+      </ol>
+      {!lista.length && <G.Vazio titulo="Nenhuma peça" texto="Tente outro nome." />}
+    </div>
+  );
+}
+
+/** Diário: leitura. O texto conduz; números e um gráfico pequeno entram no fluxo. */
+export function TelaDiario() {
+  return (
+    <article className="pg-c-diario">
+      <span className="pg-c-sobre">Sexta, 12 de dezembro</span>
+      <h1>A mão esquerda finalmente acompanhou</h1>
+      <p>Foram <b className="pg-c-num">54 minutos</b> hoje, 12% a mais que a média da semana. O trecho do compasso 9 ainda trava acima de 80 bpm.</p>
+      <figure><G.GraficoLinha titulo="Minutos por dia em dezembro" dados={{ series: [{ nome: 'Dezembro', valores: dias.slice(0, 12) }], rotulosX: dias.slice(0, 12).map((_, i) => String(i + 1)), unidade: 'min' }} compacto /></figure>
+      <blockquote>“Respirar antes da mudança de acorde resolve metade do problema.”</blockquote>
+      <p>Amanhã: escalas em mi bemol, depois Clair de lune do início, devagar.</p>
+      <G.Grupo plano rotulo="Sessões de hoje">
+        <G.Item titulo="Escalas maiores" meta="18 min · metrônomo 92" fim={<G.Icone nome="chev" />} aoPressionar={() => {}} />
+        <G.Item titulo="Clair de lune" meta="36 min · compassos 1–16" fim={<G.Icone nome="chev" />} aoPressionar={() => {}} />
+      </G.Grupo>
+    </article>
+  );
+}

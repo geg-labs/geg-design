@@ -29,6 +29,8 @@ npx expo install react-native-svg expo-font @expo-google-fonts/plus-jakarta-sans
 O `package.json` fica com as URLs, então todo mundo (e o CI/EAS) instala a mesma versão. pnpm e yarn aceitam as mesmas URLs.
 
 ## 3. Raiz do app (web)
+O mínimo é o `GegProvider` (e o `NotificacoesProvider`, se usar avisos). O resto do esqueleto abaixo é só um exemplo de app com navegação: decida a composição pela [direção de arte](direcao-de-arte.md).
+
 ```tsx
 // main.tsx
 import '@geg-labs/react/styles.css';
@@ -58,13 +60,14 @@ export function App() {
 - Expo: veja [expo.md](expo.md).
 
 ## 4. Registre no projeto
-No `CLAUDE.md` / `AGENTS.md` do app:
+No `CLAUDE.md` / `AGENTS.md` do app (inclua a direção de arte em poucas linhas):
 
 ```md
 ## Design
 GEG Labs Design System, nível **Base**, versão 1.x. Leia node_modules/@geg-labs/core/README.md e
 https://github.com/geg-labs/geg-design/blob/main/AGENTS.md antes de mexer em UI.
 Perfil: geg.perfil.json. Componentes do produto: src/ui/.
+Direção: <finalidade; composição principal; o que evita (ex.: sem painéis, sem cartões na lista)>.
 ```
 
 ## 5. Confira

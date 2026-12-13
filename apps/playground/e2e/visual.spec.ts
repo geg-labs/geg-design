@@ -42,3 +42,34 @@ for (const preset of PRESETS) {
     }
   }
 }
+
+for (const tema of TEMAS) {
+  for (const [largura, px] of LARGURAS) {
+    test(`composições · ${tema} · ${largura}`, async ({ page }) => {
+      const erros = await abrir(page, 'equilibrado');
+      await escolher(page, 'Tema', tema);
+      await escolher(page, 'Largura', largura);
+      for (const c of ['Foco', 'Lista', 'Leitura']) {
+        await escolher(page, 'Composição de exemplo', c);
+        const moldura = page.locator('.pg-moldura');
+        await page.waitForTimeout(150);
+        expect(await moldura.evaluate((m) => m.scrollWidth - m.clientWidth), `${c}: rolagem lateral`).toBeLessThanOrEqual(1);
+        expect(await moldura.evaluate((m) => m.getBoundingClientRect().width)).toBeLessThanOrEqual(px + 2);
+        await expect(moldura).toHaveScreenshot(`composicao-${c}-${tema}-${largura}.png`.toLowerCase());
+      }
+      expect(erros).toEqual([]);
+    });
+  }
+}
+
+test('a prévia rola por dentro no desktop e a página inteira no celular', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Componentes' }).click();
+  const palco = page.locator('.pg-palco');
+  await palco.hover(); await page.mouse.wheel(0, 1200);
+  await expect.poll(() => palco.evaluate((e) => e.scrollTop)).toBeGreaterThan(500);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.mouse.move(200, 400); await page.mouse.wheel(0, 1200);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
+});

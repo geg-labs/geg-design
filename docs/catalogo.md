@@ -82,7 +82,7 @@ Aplica o perfil do produto (cores, forma, tipografia, movimento) a tudo dentro.
 
 Esqueleto responsivo: navegação inferior < 600, trilho 600–1023, lateral ≥ 1024.
 
-- **Quando usar:** Raiz de cada tela de app.
+- **Quando usar:** Apps com navegação entre seções principais. Opcional: sites, fluxos de tarefa única e telas imersivas podem dispensar.
 - **Acessibilidade:** Landmarks nav/main.
 - **Plataformas:** web + native
 
@@ -97,7 +97,8 @@ Esqueleto responsivo: navegação inferior < 600, trilho 600–1023, lateral ≥
 
 Topo da tela com título, ações e a cobrinha.
 
-- **Quando usar:** Topo de cada tela principal. O estilo (expressivo/tonal/neutro) vem do perfil.
+- **Quando usar:** Quando a tela pede um topo de marca. Opcional: telas de foco, leitura ou mídia podem não ter cabeçalho, ou ter um título simples.
+- **Evite:** Repetir o mesmo cabeçalho com gradiente e chips em todas as telas só porque o exemplo tem.
 - **Acessibilidade:** h1 com o título; cobrinha é decorativa (aria-hidden).
 - **Plataformas:** web + native
 
@@ -139,19 +140,21 @@ Título de seção com ação opcional.
 
 Lista de itens com divisórias (cartão, híbrido ou lista, pelo perfil).
 
-- **Quando usar:** Listas de configurações, apps, arquivos.
+- **Quando usar:** Listas de configurações, apps, arquivos, conteúdo. Sem cartão num ponto específico: `plano`.
 - **Acessibilidade:** ul/li.
 - **Plataformas:** web + native
 
 | Prop | Tipo e efeito |
 |---|---|
 | `children` | Item[] |
+| `plano` | boolean — só divisórias, sem superfície de cartão (independe do perfil) |
 
 ### Cartao
 
 Superfície agrupando conteúdo relacionado.
 
 - **Quando usar:** Bloco independente. Destaque: tom "destaque"; sugestão: "descoberta".
+- **Evite:** Pôr tudo em cartões por hábito ou montar grades de cards. Espaço, tipografia e divisórias costumam agrupar melhor; cartão é para um bloco que precisa se destacar ou ser tocado inteiro.
 - **Acessibilidade:** Interativo vira button com foco visível.
 - **Plataformas:** web + native
 
@@ -633,7 +636,7 @@ Bloco de carregamento.
 
 Número-chave com rótulo e variação.
 
-- **Quando usar:** Resumos no topo de painéis.
+- **Quando usar:** Um número que importa. Painel é só um dos usos: cabe numa frase, numa lista ou sozinho.
 - **Acessibilidade:** Variação descrita em texto, não só cor.
 - **Plataformas:** web + native
 
@@ -644,6 +647,7 @@ Número-chave com rótulo e variação.
 | `delta` | string |
 | `tendencia` | 'sobe' \| 'desce' \| 'neutra' |
 | `serie` | number[] — minigráfico |
+| `plano` | boolean — sem cartão, só um fio à esquerda |
 
 ### Tabela
 

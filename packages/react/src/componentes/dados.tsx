@@ -56,12 +56,12 @@ export function Tabela<T>({ colunas, linhas, chave, rotulo, ordem, aoOrdenar, se
   );
 }
 
-export interface KpiProps { rotulo: string; valor: string; delta?: string; tendencia?: 'sobe' | 'desce' | 'neutra'; serie?: number[]; className?: string }
+export interface KpiProps { rotulo: string; valor: string; delta?: string; tendencia?: 'sobe' | 'desce' | 'neutra'; serie?: number[]; className?: string; /** Sem cartão: só um fio à esquerda. */ plano?: boolean }
 /** Número-chave. A tendência vai em texto (seta + valor), não só cor. */
-export function Kpi({ rotulo, valor, delta, tendencia = 'neutra', serie, className }: KpiProps) {
+export function Kpi({ rotulo, valor, delta, tendencia = 'neutra', serie, plano, className }: KpiProps) {
   const seta = tendencia === 'sobe' ? '↑' : tendencia === 'desce' ? '↓' : '';
   return (
-    <div className={cx('geg-kpi', className)}>
+    <div className={cx('geg-kpi', plano && 'geg-kpi--plano', className)}>
       <span className="geg-sobrelinha">{rotulo}</span>
       <b>{valor}</b>
       {delta && <span className={cx('geg-kpi-delta', tendencia !== 'neutra' && `geg-kpi-delta--${tendencia}`)}>{seta && <span aria-hidden="true">{seta} </span>}<span className="geg-oculto">{tendencia === 'sobe' ? 'subiu ' : tendencia === 'desce' ? 'caiu ' : ''}</span>{delta}</span>}

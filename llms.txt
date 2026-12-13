@@ -13,6 +13,7 @@ Comece por AGENTS.md. O catálogo é gerado do código e é a referência de API
 - [Projeto novo](docs/guias/projeto-novo.md)
 - [Expo](docs/guias/expo.md)
 - [Migrar projeto](docs/guias/migrar-projeto.md)
+- [Direção de arte e composição](docs/guias/direcao-de-arte.md)
 - [Compor telas](docs/guias/compor-telas.md)
 - [Componente do produto](docs/guias/componente-do-produto.md)
 - [Perfil: exportar, importar, validar](docs/guias/perfil.md)

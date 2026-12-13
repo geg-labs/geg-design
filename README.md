@@ -42,7 +42,7 @@ Expo e o passo a passo completo: [docs/guias/projeto-novo.md](docs/guias/projeto
 
 ## Princípios
 1. **Puxa do logo.** Gradiente da marca e a **cobrinha** (faixas orgânicas) são a assinatura: cabeçalho, ícone e progresso. Não espalhe pela tela.
-2. **Cartões sobre o cabeçalho.** Superfícies com raio, sobre o fundo; o cabeçalho colorido fica atrás.
+2. **Vocabulário, não layout.** O design system dá cor, tipo, forma, movimento e componentes. Composição e direção de arte são de cada produto; as telas do playground só demonstram.
 3. **Pílulas e tons, não bordas.** Ações preenchidas ou tonais.
 4. **Claro e escuro sempre.** Todo papel de cor tem os dois valores, gerados da cor da marca.
 5. **Movimento curto e com propósito**, e sempre com versão reduzida.
@@ -62,7 +62,7 @@ cada app pode seguir o seu caminho. Cada projeto declara no `CLAUDE.md` (ou `AGE
 ```md
 ## Design
 GEG Labs Design System (https://github.com/geg-labs/geg-design), nível **Base**, versão 1.x.
-Perfil: geg.perfil.json. Componentes do produto: src/ui/. Diferenças: <o que mudou e por quê>.
+Perfil: geg.perfil.json. Componentes do produto: src/ui/. Direção: <finalidade; composição principal; o que evita>. Diferenças: <o que mudou e por quê>.
 ```
 
 O que vale manter mesmo quando o app diverge: os princípios, o **ícone de app** no estilo da casa e os **nomes dos papéis de cor**.

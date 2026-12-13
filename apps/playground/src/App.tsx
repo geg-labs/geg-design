@@ -2,12 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PRESETS, androidDoPerfil, criarTemas, cssDoPerfil, figmaDoPerfil, type Perfil } from '@geg-labs/core';
 import { Abas, Alerta, Botao, BotaoIcone, GegProvider, Menu, NotificacoesProvider, Segmentado, Selecao, useNotificacao } from '@geg-labs/react';
 import { Editor } from './editor';
-import { Cores, Dados, Galeria, TelaApp } from './previas';
+import { Cores, Dados, Galeria, TelaApp, TelaBiblioteca, TelaDiario, TelaFoco } from './previas';
 import { apagar, baixar, exportar, guardarAtual, importar, lerAtual, lerSalvos, salvar, slug } from './perfis';
 
 /** Perfil fixo da própria ferramenta (o painel); a prévia usa o perfil em edição. */
 const PERFIL_FERRAMENTA: Perfil = { marca: { primaria: '#4F46E5' }, forma: { densidade: 'compacta', superficie: 'contornada' }, cabecalho: { estilo: 'neutro' }, cobrinha: { posicao: 'nenhuma' } };
 const LARGURAS = [{ valor: '390', rotulo: 'Celular' }, { valor: '768', rotulo: 'Tablet' }, { valor: '1280', rotulo: 'Desktop' }];
+const COMPOSICOES = [{ valor: 'painel', rotulo: 'Painel' }, { valor: 'foco', rotulo: 'Foco' }, { valor: 'lista', rotulo: 'Lista' }, { valor: 'leitura', rotulo: 'Leitura' }];
 const ABAS = [{ valor: 'app', rotulo: 'Tela' }, { valor: 'comp', rotulo: 'Componentes' }, { valor: 'dados', rotulo: 'Dados' }, { valor: 'cores', rotulo: 'Cores' }, { valor: 'saida', rotulo: 'Exportar' }];
 
 export function App() {
@@ -15,6 +16,7 @@ export function App() {
   const [tema, setTema] = useState<'claro' | 'escuro'>('claro');
   const [largura, setLargura] = useState('390');
   const [aba, setAba] = useState('app');
+  const [composicao, setComposicao] = useState('painel');
   useEffect(() => guardarAtual(perfil), [perfil]);
   const temas = useMemo(() => criarTemas(perfil), [perfil]);
   return (
@@ -33,16 +35,27 @@ export function App() {
             <Segmentado rotulo="Tema" opcoes={[{ valor: 'claro', rotulo: 'Claro' }, { valor: 'escuro', rotulo: 'Escuro' }]} valor={tema} aoMudar={(v) => setTema(v as 'claro')} />
           </div>
           {aba === 'saida' ? <Saidas perfil={perfil} /> : (
+            <>
+            {aba === 'app' && (
+              <div className="pg-composicao">
+                <Segmentado rotulo="Composição de exemplo" opcoes={COMPOSICOES} valor={composicao} aoMudar={setComposicao} />
+                <p>Demonstrações do vocabulário visual, não layouts a copiar. Cada produto define a própria composição e direção de arte.</p>
+              </div>
+            )}
             <div className="pg-moldura" style={{ maxWidth: ['app', 'comp', 'dados'].includes(aba) ? Number(largura) : undefined }}>
               <GegProvider perfil={perfil} tema={tema} className="pg-previa">
                 <NotificacoesProvider>
-                  {aba === 'app' && <TelaApp nome={perfil.nome || 'Meu app'} />}
+                  {aba === 'app' && composicao === 'painel' && <TelaApp nome={perfil.nome || 'Meu app'} />}
+                  {aba === 'app' && composicao === 'foco' && <TelaFoco />}
+                  {aba === 'app' && composicao === 'lista' && <TelaBiblioteca />}
+                  {aba === 'app' && composicao === 'leitura' && <TelaDiario />}
                   {aba === 'comp' && <Galeria />}
                   {aba === 'dados' && <Dados />}
                   {aba === 'cores' && <Cores tema={temas[tema]} />}
                 </NotificacoesProvider>
               </GegProvider>
             </div>
+            </>
           )}
         </main>
       </NotificacoesProvider>
