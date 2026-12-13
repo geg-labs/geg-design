@@ -38,6 +38,11 @@ jobs:
   visual:
     name: Regressão visual e ponta a ponta
     runs-on: ubuntu-latest
+    # As capturas de referência são geradas neste runner (a fonte renderiza um pouco diferente em outras máquinas).
+    # Para regenerá-las: commit com "[atualizar-capturas]" na mensagem; o job grava e faz commit das novas.
+    permissions: { contents: write }
+    env:
+      ATUALIZAR: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[atualizar-capturas]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -46,7 +51,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm --filter @geg-labs/playground exec playwright install --with-deps chromium
-      - run: pnpm e2e
+      - if: env.ATUALIZAR != 'true'
+        run: pnpm e2e
+      - if: env.ATUALIZAR == 'true'
+        name: Regenerar capturas e fazer commit
+        run: |
+          pnpm --filter @geg-labs/playground build
+          pnpm --filter @geg-labs/playground e2e --update-snapshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/playground/e2e/capturas
+          git diff --cached --quiet || (git commit -m "capturas: referência gerada no CI" && git push)
       - if: failure()
         uses: actions/upload-artifact@v4
         with: { name: relatorio-playwright, path: apps/playground/playwright-report/ }
