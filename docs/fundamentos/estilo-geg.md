@@ -33,7 +33,8 @@ Nada disto é componente da biblioteca ainda. Quando um segundo app precisar, si
 - **O que muda na hora** mostra um aviso com "Desfazer".
 
 ## Contar e acompanhar
-- **O que foi contado é o maior da linha**: "**9** de 20 dias", "**142** de 200 páginas". A porcentagem é o detalhe.
+- **O que foi contado é o maior da linha**: "**9** dias", "**142** páginas". A meta e a
+  porcentagem são detalhe: aparecem ao apontar e ao abrir.
 - **Barra de meta** na cor da área, com um risco reto no ideal de hoje. Sem cor por situação.
 - **Situação** em três palavras, sempre as mesmas: "Abaixo do ideal", "Em dia" e "Cumprido".
 - **Marcar** é um anel com o ícone dentro; feito, ele fica no ✓. Tarefa usa a bolinha de status.
@@ -54,6 +55,8 @@ digitar ou limpar.
 ## Analisar
 - **Duas perguntas, dois lugares**: a página do assunto mostra como está agora; a Revisão compara meses.
 - **Revisão em painel**, com uma aba por assunto e uma Geral. Blocos separados por espaço, sem cartões.
+- **Da página para a Revisão**: "Revisão ›" no fim da linha das abas.
+- **Resumo de objetivos**: a trajetória de cada um contra uma linha do ideal, com pontilhado até onde termina.
 - **Previsão no mesmo gráfico** do que já foi feito, e o gráfico muda enquanto a pessoa planeja.
 
 ## Entrar no app
@@ -61,5 +64,5 @@ digitar ou limpar.
 - Cobrinha no botão só ao apontar, discreta; ao pressionar, ela se mexe. Com movimento reduzido, fica parada.
 
 ## Ainda em escolha
-Não copie daqui para outro app: a barrinha pequena de andamento na linha do hábito, a troca de mês e a volta ao atual, o
-caminho da página para a Revisão, o resumo dos objetivos, os gráficos de linha da Revisão e a bolinha de andamento.
+Não copie daqui para outro app: o sinal de andamento na linha do hábito, a volta ao mês atual, a comparação entre anos, os
+gráficos de linha da Revisão e a bolinha de andamento.
