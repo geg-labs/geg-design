@@ -15,6 +15,7 @@ Biblioteca de UI dos apps geg-labs para **React (web)** e **React Native / Expo*
 | Expo / React Native | [docs/guias/expo.md](docs/guias/expo.md) |
 | Decidir a composição e a direção de arte | [docs/guias/direcao-de-arte.md](docs/guias/direcao-de-arte.md) (leia antes de montar telas) |
 | Montar uma tela | [docs/guias/compor-telas.md](docs/guias/compor-telas.md) e [docs/fundamentos/hierarquia.md](docs/fundamentos/hierarquia.md) |
+| Seguir as escolhas já aprovadas da casa | [docs/fundamentos/estilo-geg.md](docs/fundamentos/estilo-geg.md) |
 | Criar um componente do produto | [docs/guias/componente-do-produto.md](docs/guias/componente-do-produto.md) |
 | Gráficos e tabelas | [docs/fundamentos/dados.md](docs/fundamentos/dados.md) |
 | Campos do perfil | [docs/referencia/perfil.md](docs/referencia/perfil.md) (gerado) e [docs/guias/perfil.md](docs/guias/perfil.md) |

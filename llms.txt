@@ -22,6 +22,7 @@ Comece por AGENTS.md. O catálogo é gerado do código e é a referência de API
 
 ## Fundamentos
 - [Princípios](docs/fundamentos/principios.md)
+- [Estilo GEG](docs/fundamentos/estilo-geg.md): escolhas de interface já aprovadas em produto
 - [Cor](docs/fundamentos/cor.md)
 - [Tipografia](docs/fundamentos/tipografia.md)
 - [Espaço e forma](docs/fundamentos/espaco-e-forma.md)
